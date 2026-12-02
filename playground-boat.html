@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Boat — Playground · Transatlantic Chaos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&family=Courier+Prime:wght@400&display=swap">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { color-scheme: dark; }
+body {
+  background: #0c0a08;
+  color: #e8dfc8;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* LEFT — CONTROLS */
+.controls {
+  background: #14110d;
+  border-right: 1px solid #2a241a;
+  padding: 26px 22px 30px;
+  overflow-y: auto;
+  height: 100vh;
+}
+.controls h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #d4af37;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+  font-weight: 400;
+}
+.controls .sub {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: rgba(212,175,55,0.45);
+  text-transform: uppercase;
+  margin-bottom: 26px;
+}
+.group { margin-bottom: 22px; }
+.group-label {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: rgba(232,223,200,0.4);
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+/* Slider */
+input[type=range] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 2px;
+  background: #2a241a;
+  outline: none; border-radius: 1px;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #d4af37;
+  cursor: pointer;
+  border: 2px solid #14110d;
+  box-shadow: 0 0 0 1px #d4af37;
+}
+input[type=range]::-moz-range-thumb {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #d4af37;
+  cursor: pointer;
+  border: 2px solid #14110d;
+  box-shadow: 0 0 0 1px #d4af37;
+}
+input[type=range]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.4);
+}
+.slider-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: #d4af37;
+  margin-top: 6px;
+}
+.slider-row span:first-child,
+.slider-row span:last-child {
+  color: rgba(232,223,200,0.3);
+}
+
+/* Pills */
+.pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.pill {
+  border: 1px solid #2a241a; background: transparent;
+  color: rgba(232,223,200,0.6);
+  font-family: 'Inter', sans-serif;
+  font-size: 9.5px; letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 8px 4px; cursor: pointer;
+  border-radius: 2px;
+  transition: background 180ms cubic-bezier(0.4,0,0.2,1), border-color 180ms cubic-bezier(0.4,0,0.2,1), color 180ms cubic-bezier(0.4,0,0.2,1);
+}
+.pill:hover { border-color: #4a4030; color: #d4af37; }
+.pill.active {
+  background: #d4af37; color: #14110d; border-color: #d4af37;
+}
+.pill:focus-visible { outline: 2px solid #d4af37; outline-offset: 2px; }
+
+/* Radios */
+.radios { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.radio {
+  border: 1px solid #2a241a; background: transparent;
+  color: rgba(232,223,200,0.7);
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  padding: 8px 10px; cursor: pointer;
+  border-radius: 2px;
+  text-align: left;
+  transition: all 180ms cubic-bezier(0.4,0,0.2,1);
+}
+.radio:hover { border-color: #4a4030; }
+.radio.active {
+  border-color: #d4af37;
+  background: rgba(212,175,55,0.08);
+  color: #d4af37;
+}
+.radio .role {
+  display: block;
+  font-size: 8.5px; letter-spacing: 1.3px;
+  color: rgba(232,223,200,0.4);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.radio.active .role { color: rgba(212,175,55,0.55); }
+.radio:focus-visible { outline: 2px solid #d4af37; outline-offset: 2px; }
+
+/* Select */
+select {
+  width: 100%; background: transparent;
+  border: 1px solid #2a241a; color: #e8dfc8;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  padding: 10px 12px; border-radius: 2px;
+  cursor: pointer;
+}
+select:focus-visible { outline: 2px solid #d4af37; outline-offset: 1px; }
+
+/* Presets */
+.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.preset {
+  background: transparent;
+  border: 1px dashed #4a4030;
+  color: #b8a888;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px; letter-spacing: 1px;
+  padding: 8px 4px; cursor: pointer; border-radius: 2px;
+  transition: all 180ms cubic-bezier(0.4,0,0.2,1);
+}
+.preset:hover {
+  background: rgba(212,175,55,0.08);
+  color: #d4af37; border-color: #d4af37;
+}
+.preset:focus-visible { outline: 2px solid #d4af37; outline-offset: 1px; }
+
+/* RIGHT — PREVIEW + BOTTOM */
+.right {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100vh;
+  min-width: 0;
+}
+.preview {
+  position: relative; overflow: hidden;
+  background: #050505;
+  min-height: 0;
+}
+.preview svg {
+  width: 100%; height: 100%; display: block;
+}
+
+/* HUD */
+.hud {
+  position: absolute; top: 20px; left: 24px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: rgba(232,223,200,0.7);
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  z-index: 5;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+}
+.hud div { line-height: 1.7; }
+.hud .coord { color: #d4af37; }
+
+.route {
+  position: absolute; top: 20px; right: 24px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 9.5px;
+  color: rgba(232,223,200,0.5);
+  letter-spacing: 2px;
+  text-align: right;
+  pointer-events: none;
+  z-index: 5;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+}
+.route-bar {
+  width: 200px; height: 1px;
+  background: rgba(232,223,200,0.2);
+  position: relative; margin-top: 8px;
+  margin-left: auto;
+}
+.route-marker {
+  position: absolute; top: -3px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #d4af37;
+  transform: translateX(-50%);
+  box-shadow: 0 0 8px rgba(212,175,55,0.6);
+}
+.ports {
+  display: flex; gap: 12px;
+  margin-top: 6px;
+  justify-content: space-between;
+  width: 200px;
+  margin-left: auto;
+}
+.port { color: rgba(232,223,200,0.4); }
+.port.active { color: #d4af37; }
+
+/* BOTTOM */
+.bottom {
+  background: #14110d;
+  border-top: 1px solid #2a241a;
+  padding: 18px 24px 22px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 22px;
+}
+.logbook {
+  background: #f4e6c5;
+  color: #2a1a08;
+  padding: 18px 22px 16px;
+  border-radius: 2px;
+  position: relative;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.4), inset 0 0 30px rgba(180,140,80,0.18);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13.5px;
+  line-height: 1.55;
+  min-height: 110px;
+}
+.logbook::before {
+  content: attr(data-voice);
+  position: absolute; top: 8px; right: 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 8px; letter-spacing: 1.5px;
+  color: rgba(42,26,8,0.45);
+  text-transform: uppercase;
+  font-style: normal;
+}
+.logbook::after {
+  content: ''; position: absolute;
+  top: 6px; left: 6px; right: 6px; bottom: 6px;
+  border: 1px solid rgba(42,26,8,0.12);
+  pointer-events: none;
+}
+
+.prompt-block { display: flex; flex-direction: column; min-width: 0; }
+.prompt-block .group-label { color: rgba(212,175,55,0.65); margin-bottom: 8px; }
+.prompt-box {
+  flex: 1;
+  background: #0c0a08;
+  border: 1px solid #2a241a;
+  color: #e8dfc8;
+  padding: 14px 16px;
+  border-radius: 2px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 110px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+  max-height: 200px;
+}
+.copy-row { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.copy-btn {
+  background: #d4af37; color: #14110d;
+  border: none; padding: 8px 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; font-weight: 500;
+  cursor: pointer; border-radius: 2px;
+  transition: background 180ms cubic-bezier(0.4,0,0.2,1);
+}
+.copy-btn:hover { background: #e4bd47; }
+.copy-btn:focus-visible { outline: 2px solid #d4af37; outline-offset: 2px; }
+.copy-feedback {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px; color: #d4af37;
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.4,0,0.2,1);
+}
+.copy-feedback.show { opacity: 1; }
+
+/* SVG animations */
+.highlight-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1.7s cubic-bezier(0.4,0,0.2,1) infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.12); }
+}
+#shipBob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bob 4.2s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+#radarBlip {
+  transform-origin: center;
+  animation: blip 1.4s ease-in-out infinite;
+}
+@keyframes blip {
+  0%, 60% { opacity: 1; }
+  75%, 100% { opacity: 0.15; }
+}
+
+@media (max-width: 900px) {
+  body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: auto; overflow: auto; }
+  .controls { height: auto; border-right: none; border-bottom: 1px solid #2a241a; }
+  .right { height: auto; }
+  .preview { min-height: 360px; }
+  .bottom { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<aside class="controls">
+  <h1>The Boat</h1>
+  <div class="sub">Playground · Transatlantic Chaos</div>
+
+  <div class="group">
+    <div class="group-label">Presets</div>
+    <div class="presets">
+      <button class="preset" data-preset="dawn">Dawn calm</button>
+      <button class="preset" data-preset="storm">Storm at sea</button>
+      <button class="preset" data-preset="fog">Night fog</button>
+      <button class="preset" data-preset="redacted">[REDACTED] hour</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Hour of day</div>
+    <input id="hour" type="range" min="0" max="23" step="1" value="14" aria-label="Hour of day">
+    <div class="slider-row">
+      <span>00</span>
+      <span id="hourVal">14:00</span>
+      <span>23</span>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Weather</div>
+    <div class="pills" id="weatherPills">
+      <button class="pill" data-weather="calm">Calm</button>
+      <button class="pill" data-weather="breezy">Breezy</button>
+      <button class="pill" data-weather="stormy">Stormy</button>
+      <button class="pill" data-weather="foggy">Foggy</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Position on route</div>
+    <input id="position" type="range" min="0" max="100" step="1" value="25" aria-label="Position on route">
+    <div class="slider-row">
+      <span>LON</span>
+      <span id="positionVal">heading BTN</span>
+      <span>MFV</span>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Highlight on deck</div>
+    <div class="radios" id="highlightRadios">
+      <button class="radio" data-highlight="none">None<span class="role">whole ship</span></button>
+      <button class="radio" data-highlight="mark">Mark<span class="role">bow radar</span></button>
+      <button class="radio" data-highlight="cara">Cara<span class="role">stern garden</span></button>
+      <button class="radio" data-highlight="jack">Jack<span class="role">engine hatch</span></button>
+      <button class="radio" data-highlight="gabe">Gabe<span class="role">radio mast</span></button>
+      <button class="radio" data-highlight="marg">Marg<span class="role">foredeck</span></button>
+      <button class="radio" data-highlight="redacted" style="grid-column: 1/-1;">[REDACTED]<span class="role">cabin porthole</span></button>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">Logbook voice</div>
+    <select id="voice">
+      <option value="captain">Ship's captain — terse, nautical</option>
+      <option value="newsletter">Family newsletter — warm, anecdotal</option>
+      <option value="naturalist">1880s naturalist — observational</option>
+    </select>
+  </div>
+</aside>
+
+<section class="right">
+  <div class="preview">
+    <div class="hud" aria-hidden="true">
+      <div class="coord" id="hudCoord">52°51'N · 1°31'W</div>
+      <div id="hudHeading">Heading: LON → BTN</div>
+      <div id="hudTime">14:00 GMT · Calm</div>
+    </div>
+    <div class="route" aria-hidden="true">
+      <div>ROUTE</div>
+      <div class="route-bar"><div class="route-marker" id="routeMarker"></div></div>
+      <div class="ports">
+        <span class="port" data-port="0">LON</span>
+        <span class="port" data-port="1">BTN</span>
+        <span class="port" data-port="2">SEA</span>
+        <span class="port" data-port="3">MFV</span>
+      </div>
+    </div>
+
+    <svg id="scene" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Transatlantic Chaos boat scene preview">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5a87b8"/>
+          <stop offset="1" stop-color="#cfe0ec"/>
+        </linearGradient>
+        <radialGradient id="sunGrad" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff6e0"/>
+          <stop offset="0.55" stop-color="#f4d090" stop-opacity="0.6"/>
+          <stop offset="1" stop-color="#f4d090" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="moonGrad" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#f4eccc"/>
+          <stop offset="0.6" stop-color="#bcb8a4" stop-opacity="0.6"/>
+          <stop offset="1" stop-color="#7c7864" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4a6884"/>
+          <stop offset="1" stop-color="#1a2436"/>
+        </linearGradient>
+        <linearGradient id="hullGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1a1208"/>
+          <stop offset="1" stop-color="#06040a"/>
+        </linearGradient>
+        <linearGradient id="sailGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f0e6cc"/>
+          <stop offset="1" stop-color="#c8b890"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Sky -->
+      <rect id="sky" x="0" y="0" width="1000" height="320" fill="url(#skyGrad)"/>
+
+      <!-- Stars -->
+      <g id="stars" opacity="0"></g>
+
+      <!-- Sun / Moon -->
+      <circle id="sunHalo" cx="500" cy="120" r="60" fill="url(#sunGrad)" opacity="0"/>
+      <circle id="sun" cx="500" cy="120" r="22" fill="#fff6e0" opacity="0"/>
+      <circle id="moonHalo" cx="500" cy="120" r="44" fill="url(#moonGrad)" opacity="0"/>
+      <circle id="moon" cx="500" cy="120" r="18" fill="#f4eccc" opacity="0"/>
+
+      <!-- Clouds -->
+      <g id="clouds" opacity="0">
+        <ellipse cx="180" cy="90" rx="80" ry="14" fill="rgba(232,223,200,0.6)"/>
+        <ellipse cx="220" cy="78" rx="55" ry="12" fill="rgba(232,223,200,0.55)"/>
+        <ellipse cx="720" cy="110" rx="100" ry="18" fill="rgba(232,223,200,0.5)"/>
+        <ellipse cx="760" cy="95" rx="70" ry="14" fill="rgba(232,223,200,0.55)"/>
+      </g>
+
+      <!-- Storm clouds -->
+      <g id="stormClouds" opacity="0">
+        <ellipse cx="200" cy="100" rx="180" ry="32" fill="rgba(60,55,70,0.85)"/>
+        <ellipse cx="500" cy="80" rx="220" ry="38" fill="rgba(40,38,52,0.88)"/>
+        <ellipse cx="820" cy="100" rx="180" ry="32" fill="rgba(60,55,70,0.85)"/>
+        <ellipse cx="350" cy="120" rx="160" ry="26" fill="rgba(50,45,60,0.7)"/>
+        <ellipse cx="700" cy="130" rx="180" ry="28" fill="rgba(50,45,60,0.7)"/>
+      </g>
+
+      <!-- Ocean -->
+      <rect id="ocean" x="0" y="300" width="1000" height="200" fill="url(#oceanGrad)"/>
+
+      <!-- Waves -->
+      <path id="wave1" d="" fill="rgba(255,255,255,0.04)"/>
+      <path id="wave2" d="" fill="rgba(255,255,255,0.07)"/>
+      <path id="wave3" d="" fill="rgba(255,255,255,0.12)"/>
+
+      <!-- Rain -->
+      <g id="rain" opacity="0"></g>
+
+      <!-- Ship (with position + bob layers) -->
+      <g id="shipPos" transform="translate(0,0)">
+        <g id="shipBob">
+          <g id="ship" transform="rotate(0 500 280)">
+            <!-- Reflection -->
+            <ellipse cx="500" cy="320" rx="270" ry="6" fill="rgba(0,0,0,0.5)"/>
+
+            <!-- Masts -->
+            <line x1="380" y1="252" x2="380" y2="110" stroke="#2a1808" stroke-width="3"/>
+            <line x1="600" y1="252" x2="600" y2="80" stroke="#2a1808" stroke-width="3"/>
+            <line x1="700" y1="252" x2="700" y2="140" stroke="#2a1808" stroke-width="2"/>
+
+            <!-- Sails -->
+            <path d="M 380 120 L 444 232 L 380 232 Z" fill="url(#sailGrad)" opacity="0.92"/>
+            <path d="M 380 120 L 316 232 L 380 232 Z" fill="url(#sailGrad)" opacity="0.82"/>
+            <path d="M 600 90 L 678 240 L 600 240 Z" fill="url(#sailGrad)" opacity="0.92"/>
+            <path d="M 600 90 L 522 240 L 600 240 Z" fill="url(#sailGrad)" opacity="0.82"/>
+            <path d="M 700 150 L 740 240 L 700 240 Z" fill="url(#sailGrad)" opacity="0.78"/>
+
+            <!-- Rigging lines -->
+            <line x1="380" y1="120" x2="316" y2="232" stroke="#3a2818" stroke-width="0.5" opacity="0.5"/>
+            <line x1="380" y1="120" x2="444" y2="232" stroke="#3a2818" stroke-width="0.5" opacity="0.5"/>
+            <line x1="600" y1="90" x2="522" y2="240" stroke="#3a2818" stroke-width="0.5" opacity="0.5"/>
+            <line x1="600" y1="90" x2="678" y2="240" stroke="#3a2818" stroke-width="0.5" opacity="0.5"/>
+
+            <!-- Pennants -->
+            <path d="M 380 110 L 412 116 L 380 122 Z" fill="#d4af37"/>
+            <path d="M 600 80 L 638 87 L 600 94 Z" fill="#d4af37"/>
+
+            <!-- Hull -->
+            <path d="M 200 282 L 230 250 L 770 250 L 800 282 L 790 312 L 220 312 Z" fill="url(#hullGrad)" stroke="#2a1808" stroke-width="0.6"/>
+
+            <!-- Hull gold band -->
+            <line x1="222" y1="304" x2="788" y2="304" stroke="#d4af37" stroke-width="0.4" opacity="0.5"/>
+
+            <!-- Hull lettering -->
+            <text x="500" y="298" text-anchor="middle" font-family="Playfair Display, serif" font-size="10.5" fill="#d4af37" letter-spacing="3" font-style="italic">Transatlantic Chaos</text>
+
+            <!-- Deck strip -->
+            <rect x="230" y="245" width="540" height="6" fill="#3a2818"/>
+
+            <!-- Cabin -->
+            <rect x="490" y="208" width="78" height="42" fill="#1a1208" stroke="#3a2818" stroke-width="0.8"/>
+            <rect x="492" y="210" width="74" height="2" fill="#d4af37" opacity="0.3"/>
+            <!-- Porthole (Redacted) -->
+            <g id="fig-redacted" class="figure" transform="translate(529, 230)">
+              <circle class="highlight-ring" cx="0" cy="0" r="14" fill="none" stroke="#d4af37" stroke-width="2" opacity="0"/>
+              <circle cx="0" cy="0" r="9" fill="#06040a" stroke="#d4af37" stroke-width="1"/>
+              <circle cx="0" cy="0" r="7" fill="#1a1208"/>
+              <ellipse cx="0" cy="1" rx="4" ry="2.5" fill="#3a2818"/>
+              <circle cx="-1.5" cy="0" r="1" fill="#e8dfc8" opacity="0.7"/>
+              <circle cx="1.5" cy="0" r="1" fill="#e8dfc8" opacity="0.7"/>
+            </g>
+
+            <!-- CARA at stern -->
+            <g id="fig-cara" class="figure" transform="translate(270, 250)">
+              <circle class="highlight-ring" cx="0" cy="-14" r="22" fill="none" stroke="#d4af37" stroke-width="2" opacity="0"/>
+              <rect x="-2" y="-8" width="4" height="14" fill="#7ba858"/>
+              <circle cx="0" cy="-11" r="3" fill="#e8b89b"/>
+              <!-- Planter -->
+              <rect x="-14" y="3" width="26" height="6" fill="#5a3818"/>
+              <rect x="-14" y="3" width="26" height="1.5" fill="#d4af37" opacity="0.4"/>
+              <circle cx="-8" cy="0" r="2.2" fill="#f7829e"/>
+              <circle cx="-2" cy="-0.5" r="2.2" fill="#fffdf0"/>
+              <circle cx="4" cy="0" r="2.2" fill="#7eb8e0"/>
+              <circle cx="9" cy="-0.5" r="2" fill="#f7829e"/>
+              <!-- Stems -->
+              <line x1="-8" y1="2" x2="-8" y2="3" stroke="#3a5818" stroke-width="0.6"/>
+              <line x1="-2" y1="1.5" x2="-2" y2="3" stroke="#3a5818" stroke-width="0.6"/>
+              <line x1="4" y1="2" x2="4" y2="3" stroke="#3a5818" stroke-width="0.6"/>
+            </g>
+
+            <!-- JACK at engine hatch -->
+            <g id="fig-jack" class="figure" transform="translate(380, 250)">
+              <circle class="highlight-ring" cx="0" cy="-14" r="22" fill="none" stroke="#d4af37" stroke-width="2" opacity="0"/>
+              <rect x="-2" y="-8" width="4" height="14" fill="#a8842c"/>
+              <circle cx="0" cy="-11" r="3" fill="#d4a06c"/>
+              <!-- Hatch frame -->
+              <rect x="-16" y="6" width="32" height="3" fill="#3a2818"/>
+              <rect x="-13" y="6" width="26" height="0.5" fill="#d4af37" opacity="0.6"/>
+              <!-- Wrench in hand -->
+              <line x1="3" y1="-2" x2="8" y2="3" stroke="#888" stroke-width="1"/>
+              <rect x="6.5" y="2" width="3" height="2" fill="#888"/>
+            </g>
+
+            <!-- GABE at radio mast -->
+            <g id="fig-gabe" class="figure" transform="translate(600, 250)">
+              <circle class="highlight-ring" cx="0" cy="-14" r="22" fill="none" stroke="#d4af37" stroke-width="2" opacity="0"/>
+              <rect x="-2" y="-8" width="4" height="14" fill="#d4af37"/>
+              <circle cx="0" cy="-11" r="3" fill="#e8b89b"/>
+              <!-- Quiff -->
+              <path d="M -2 -13 Q 0 -16 2.5 -13" stroke="#3a2818" stroke-width="1.5" fill="none"/>
+              <!-- Radio -->
+              <rect x="6" y="-4" width="10" height="12" fill="#2a241a" stroke="#d4af37" stroke-width="0.4"/>
+              <circle cx="11" cy="1" r="1.4" fill="#d4af37"/>
+              <circle cx="14" cy="1" r="1" fill="#33ff77"/>
+              <!-- Paper tape -->
+              <path d="M 6 8 Q 4 12 6 16 Q 8 18 4 19" stroke="#e8dfc8" stroke-width="0.6" fill="none"/>
+            </g>
+
+            <!-- MARG on foredeck -->
+            <g id="fig-marg" class="figure" transform="translate(680, 252)">
+              <circle class="highlight-ring" cx="0" cy="-6" r="16" fill="none" stroke="#d4af37" stroke-width="2" opacity="0"/>
+              <ellipse cx="0" cy="2" rx="7" ry="3" fill="#b89060"/>
+              <circle cx="-5" cy="-1" r="3" fill="#b89060"/>
+              <path d="M -7 -3 L -7.5 -5 L -6.5 -3 Z" fill="#9a7848"/>
+              <path d="M -3 -3 L -3.5 -5 L -2.5 -3 Z" fill="#9a7848"/>
+              <circle cx="-6" cy="-1" r="0.5" fill="#0a0604"/>
+              <rect x="-3.5" y="3" width="1" height="3" fill="#3a2818"/>
+              <rect x="-1" y="3" width="1" height="3" fill="#3a2818"/>
+              <rect x="2" y="3" width="1" height="3" fill="#3a2818"/>
+              <rect x="4.5" y="3" width="1" height="3" fill="#3a2818"/>
+              <path d="M 7 1 Q 9 -1 8 -3" stroke="#9a7848" stroke-width="1.2" fill="none"/>
+            </g>
+
+            <!-- MARK at bow radar -->
+            <g id="fig-mark" class="figure" transform="translate(760, 250)">
+              <circle class="highlight-ring" cx="0" cy="-14" r="22" fill="none" stroke="#d4af37" stroke-width="2" opacity="0"/>
+              <rect x="-2" y="-8" width="4" height="14" fill="#6c98c8"/>
+              <circle cx="0" cy="-11" r="3" fill="#e8b89b"/>
+              <!-- Radar mast -->
+              <line x1="0" y1="-14" x2="0" y2="-30" stroke="#3a2818" stroke-width="1"/>
+              <ellipse cx="0" cy="-30" rx="9" ry="2.5" fill="#3a2818"/>
+              <ellipse cx="0" cy="-31" rx="9" ry="2.5" fill="none" stroke="#d4af37" stroke-width="0.4"/>
+              <circle id="radarBlip" cx="3" cy="-30" r="1.6" fill="#33ff77"/>
+            </g>
+
+            <!-- Lanterns (night) -->
+            <g id="lanterns" opacity="0">
+              <circle cx="232" cy="240" r="14" fill="#f4d090" opacity="0.18"/>
+              <circle cx="232" cy="240" r="2.5" fill="#fff0c0"/>
+              <circle cx="768" cy="240" r="14" fill="#f4d090" opacity="0.18"/>
+              <circle cx="768" cy="240" r="2.5" fill="#fff0c0"/>
+              <circle cx="529" cy="231" r="9" fill="#f4d090" opacity="0.22"/>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- Fog overlay -->
+      <rect id="fog" x="0" y="0" width="1000" height="500" fill="#d8d0bc" opacity="0"/>
+    </svg>
+  </div>
+
+  <div class="bottom">
+    <div>
+      <div class="group-label" style="margin-bottom:8px;">Logbook excerpt</div>
+      <div class="logbook" id="logbook" data-voice="Captain">…</div>
+    </div>
+    <div class="prompt-block">
+      <div class="group-label">Brief for Claude — copy this to build</div>
+      <div class="prompt-box" id="promptBox">…</div>
+      <div class="copy-row">
+        <button class="copy-btn" id="copyBtn">Copy prompt</button>
+        <span class="copy-feedback" id="copyFeedback">Copied ✓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const PORTS = [
+  { code: 'LON', label: 'London',      lat: "51°30'N", lon: "0°07'W" },
+  { code: 'BTN', label: 'Brighton',    lat: "50°49'N", lon: "0°08'W" },
+  { code: 'SEA', label: 'Seattle',     lat: "47°36'N", lon: "122°20'W" },
+  { code: 'MFV', label: 'Mill Valley', lat: "37°54'N", lon: "122°33'W" },
+];
+
+const FIGURE_NAMES = {
+  none:     'no one — the whole ship is in view',
+  mark:     'Mark at the bow radar',
+  cara:     'Cara at the stern garden',
+  jack:     'Jack at the engine hatch',
+  redacted: '[REDACTED] in the cabin porthole',
+  gabe:     'Gabe at the radio mast',
+  marg:     'Marg on the foredeck',
+};
+
+const VOICE_LABELS = {
+  captain: 'Captain',
+  newsletter: 'Newsletter',
+  naturalist: 'Naturalist',
+};
+
+const LOGBOOK = {
+  captain: {
+    none:     "Day 6,234. All hands at stations. Wind ENE 12kt. Course steady. Coffee strong.",
+    mark:     "Day 6,234. M. Curphey on radar watch. Wind ENE 12kt. Compilers calm. Coffee strong.",
+    cara:     "Day 6,234. C. Curphey tending stern planter. Three new buds since dawn. Course steady.",
+    jack:     "Day 6,234. J. Curphey below. Engine knocks at 1,400 rpm. Adjusted timing. Quiet now.",
+    redacted: "Day 6,234. Subject ████ remains in cabin. Will not be drawn out. No further entry.",
+    gabe:     "Day 6,234. G. Curphey on the VHF. Markets up. Hair holding shape in this wind.",
+    marg:     "Day 6,234. The dog hears every gull at twenty paces. Watch officer reports nothing.",
+  },
+  newsletter: {
+    none:     "Whole family aboard. Nobody fell overboard this week. We're calling that a record.",
+    mark:     "Mark has been awake since 4am, allegedly debugging the radar. We can hear him muttering.",
+    cara:     "Cara won't shut up about her stern garden. There ARE new flowers. Fine. They're lovely.",
+    jack:     "Jack has been 'fixing the engine' for three days. The engine was already working.",
+    redacted: "[We were asked not to publish anything about this family member. We respect that.]",
+    gabe:     "Gabe is convinced the gulls are speculating on fish futures. He may be right.",
+    marg:     "The dog is, as ever, the most reliable member of the crew. Five barks a day on average.",
+  },
+  naturalist: {
+    none:     "Six specimens of fam. Curpheyidae aboard one floating habitat. Synchronous behaviour at dusk.",
+    mark:     "Markus Curpheyus, nocturnal: observed bent over a flickering display, vocalising at intervals.",
+    cara:     "Cara Curpheyus, the cultivar tender: remarkable ability to coax flora from saline air.",
+    jack:     "Jacobus Curpheyus, engineer subspecies: subterranean preference. Heard before seen.",
+    redacted: "Specimen ████: observed only as silhouette. Habitat: cabin interior. Notes incomplete.",
+    gabe:     "Gabius Curpheyus, the market-augur: communicates via electromagnetic broadcast. Plumage notable.",
+    marg:     "Canis curpheyi, the loyal: emits short, sharp vocalisations in response to airborne stimuli.",
+  },
+};
+
+const PRESETS = {
+  dawn:     { hour: 6,  weather: 'calm',   position: 8,  highlight: 'none',     voice: 'captain' },
+  storm:    { hour: 15, weather: 'stormy', position: 55, highlight: 'mark',     voice: 'newsletter' },
+  fog:      { hour: 23, weather: 'foggy',  position: 78, highlight: 'marg',     voice: 'naturalist' },
+  redacted: { hour: 3,  weather: 'breezy', position: 33, highlight: 'redacted', voice: 'captain' },
+};
+
+const state = {
+  hour: 14,
+  weather: 'calm',
+  position: 25,
+  highlight: 'none',
+  voice: 'captain',
+};
+
+// Generate stars
+(function genStars() {
+  const g = document.getElementById('stars');
+  for (let i = 0; i < 90; i++) {
+    const cx = Math.random() * 1000;
+    const cy = Math.random() * 280;
+    const r = Math.random() * 1.2 + 0.3;
+    const op = Math.random() * 0.7 + 0.3;
+    const star = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    star.setAttribute('cx', cx);
+    star.setAttribute('cy', cy);
+    star.setAttribute('r', r);
+    star.setAttribute('fill', '#fff6e0');
+    star.setAttribute('opacity', op);
+    g.appendChild(star);
+  }
+})();
+
+// Generate rain lines
+(function genRain() {
+  const g = document.getElementById('rain');
+  for (let i = 0; i < 70; i++) {
+    const x = Math.random() * 1100;
+    const y = Math.random() * 320;
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', x);
+    line.setAttribute('y1', y);
+    line.setAttribute('x2', x - 5);
+    line.setAttribute('y2', y + 14);
+    line.setAttribute('stroke', 'rgba(180,200,220,0.5)');
+    line.setAttribute('stroke-width', '0.9');
+    g.appendChild(line);
+  }
+})();
+
+// Wave generator
+function wavePath(yBase, amp, period, phase) {
+  let d = `M -50 ${yBase + Math.sin(phase) * amp} `;
+  for (let x = -50; x <= 1050; x += 12) {
+    const y = yBase + Math.sin((x / period) * Math.PI * 2 + phase) * amp;
+    d += `L ${x} ${y} `;
+  }
+  d += `L 1050 500 L -50 500 Z`;
+  return d;
+}
+
+function skyStops(hour) {
+  if (hour >= 5 && hour < 7)   return ['#3a2438', '#f4c890'];
+  if (hour >= 7 && hour < 17)  return ['#5a87b8', '#cfe0ec'];
+  if (hour >= 17 && hour < 19) return ['#3a1828', '#e09040'];
+  return ['#040818', '#1a2440'];
+}
+
+function oceanStops(hour, weather) {
+  let top, bot;
+  if (hour >= 5 && hour < 7)        { top = '#5a5078'; bot = '#1a2436'; }
+  else if (hour >= 7 && hour < 17)  { top = '#4a6884'; bot = '#1a2436'; }
+  else if (hour >= 17 && hour < 19) { top = '#4a3850'; bot = '#1a1828'; }
+  else                               { top = '#0a1428'; bot = '#040818'; }
+  if (weather === 'stormy') { top = '#243040'; bot = '#0c1018'; }
+  if (weather === 'foggy')  { top = '#5a6878'; bot = '#384858'; }
+  return [top, bot];
+}
+
+function portIdx(p) { return Math.min(3, Math.floor(p / 33.34)); }
+function routeOf(p) {
+  const i = portIdx(p);
+  return { from: PORTS[i], to: PORTS[Math.min(3, i + 1)] || PORTS[0], frac: (p / 33.34) - i, idx: i };
+}
+
+function setGradStops(id, top, bot) {
+  const stops = document.querySelectorAll('#' + id + ' stop');
+  stops[0].setAttribute('stop-color', top);
+  stops[1].setAttribute('stop-color', bot);
+}
+
+function render() {
+  const { hour, weather, position, highlight, voice } = state;
+
+  // Sky + ocean gradients
+  const [skyTop, skyBot] = skyStops(hour);
+  setGradStops('skyGrad', skyTop, skyBot);
+  const [oTop, oBot] = oceanStops(hour, weather);
+  setGradStops('oceanGrad', oTop, oBot);
+
+  // Sun / moon
+  const sun = document.getElementById('sun');
+  const sunHalo = document.getElementById('sunHalo');
+  const moon = document.getElementById('moon');
+  const moonHalo = document.getElementById('moonHalo');
+  if (hour >= 6 && hour <= 18) {
+    const t = (hour - 6) / 12;
+    const sx = 100 + t * 800;
+    const sy = 230 - Math.sin(t * Math.PI) * 170;
+    sun.setAttribute('cx', sx); sun.setAttribute('cy', sy); sun.setAttribute('opacity', 1);
+    sunHalo.setAttribute('cx', sx); sunHalo.setAttribute('cy', sy); sunHalo.setAttribute('opacity', 1);
+    moon.setAttribute('opacity', 0); moonHalo.setAttribute('opacity', 0);
+  } else {
+    sun.setAttribute('opacity', 0); sunHalo.setAttribute('opacity', 0);
+    let t = hour > 18 ? (hour - 18) / 12 : (hour + 6) / 12;
+    const mx = 100 + (1 - t) * 800;
+    const my = 230 - Math.sin(t * Math.PI) * 160;
+    moon.setAttribute('cx', mx); moon.setAttribute('cy', my); moon.setAttribute('opacity', 0.95);
+    moonHalo.setAttribute('cx', mx); moonHalo.setAttribute('cy', my); moonHalo.setAttribute('opacity', 0.7);
+  }
+
+  // Stars
+  document.getElementById('stars').setAttribute('opacity', (hour < 6 || hour >= 20) ? 1 : 0);
+
+  // Waves
+  const amp = { calm: 4, breezy: 8, stormy: 17, foggy: 5 }[weather] || 4;
+  document.getElementById('wave1').setAttribute('d', wavePath(305, amp,         260, 0));
+  document.getElementById('wave2').setAttribute('d', wavePath(318, amp * 0.7,   180, 1.4));
+  document.getElementById('wave3').setAttribute('d', wavePath(340, amp * 0.55,  120, 2.8));
+
+  // Weather
+  document.getElementById('rain').setAttribute('opacity', weather === 'stormy' ? 1 : 0);
+  document.getElementById('fog').setAttribute('opacity', weather === 'foggy' ? 0.45 : 0);
+  document.getElementById('clouds').setAttribute('opacity', weather === 'breezy' ? 0.85 : 0);
+  document.getElementById('stormClouds').setAttribute('opacity', weather === 'stormy' ? 1 : 0);
+
+  // Lanterns (night)
+  document.getElementById('lanterns').setAttribute('opacity', (hour < 6 || hour >= 19) ? 1 : 0);
+
+  // Ship tilt + position drift
+  const tilt = { calm: 0, breezy: 1.2, stormy: 4.5, foggy: 0.4 }[weather] || 0;
+  document.getElementById('ship').setAttribute('transform', `rotate(${tilt} 500 280)`);
+  const shipX = (position - 50) * 2.2;
+  document.getElementById('shipPos').setAttribute('transform', `translate(${shipX} 0)`);
+
+  // Highlights
+  document.querySelectorAll('.highlight-ring').forEach(h => h.setAttribute('opacity', 0));
+  if (highlight !== 'none') {
+    const fig = document.getElementById('fig-' + highlight);
+    if (fig) {
+      const ring = fig.querySelector('.highlight-ring');
+      if (ring) ring.setAttribute('opacity', 1);
+    }
+  }
+
+  // HUD
+  const r = routeOf(position);
+  const coordPort = r.frac < 0.5 ? r.from : r.to;
+  document.getElementById('hudCoord').textContent = coordPort.lat + ' · ' + coordPort.lon;
+  document.getElementById('hudHeading').textContent = 'Heading: ' + r.from.code + ' → ' + r.to.code;
+  const hh = String(hour).padStart(2,'0');
+  const weatherLabel = weather.charAt(0).toUpperCase() + weather.slice(1);
+  document.getElementById('hudTime').textContent = hh + ':00 GMT · ' + weatherLabel;
+
+  // Route marker
+  document.getElementById('routeMarker').style.left = position + '%';
+  document.querySelectorAll('.port').forEach((p, i) => p.classList.toggle('active', i === r.idx));
+  document.getElementById('positionVal').textContent = 'heading ' + r.to.code;
+  document.getElementById('hourVal').textContent = hh + ':00';
+
+  // Active controls
+  document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.weather === weather));
+  document.querySelectorAll('.radio').forEach(rEl => rEl.classList.toggle('active', rEl.dataset.highlight === highlight));
+  document.getElementById('voice').value = voice;
+
+  // Logbook
+  const lb = document.getElementById('logbook');
+  lb.textContent = LOGBOOK[voice][highlight];
+  lb.setAttribute('data-voice', VOICE_LABELS[voice]);
+
+  updatePrompt();
+}
+
+function timeOfDayLabel(h) {
+  if (h < 5) return 'dead of night';
+  if (h < 7) return 'dawn';
+  if (h < 11) return 'morning';
+  if (h < 14) return 'midday';
+  if (h < 17) return 'afternoon';
+  if (h < 19) return 'dusk';
+  if (h < 22) return 'evening';
+  return 'late night';
+}
+
+function weatherBlurb(w) {
+  return ({
+    calm:   'Glassy water, reflections holding, sails slack.',
+    breezy: 'Pennants snap, sails are full, light spray off the bow.',
+    stormy: 'The hull rolls noticeably. Rain streaks the sky. Wave amplitude is roughly four times the calm baseline.',
+    foggy:  'A pale fog mutes everything to about 45% visibility; the horizon disappears entirely.',
+  })[w] || '';
+}
+
+function voiceBlurb(v) {
+  return ({
+    captain:    "ship's captain — terse, nautical, dated entries (e.g. \"Day 6,234. Wind ENE 12kt. Compilers calm.\")",
+    newsletter: 'family newsletter — warm, anecdotal, lightly ribbing the family in family-newsletter prose',
+    naturalist: '1880s naturalist — observational, Latinate, treating each Curphey as a rare specimen of fam. Curpheyidae',
+  })[v] || '';
+}
+
+function updatePrompt() {
+  const { hour, weather, position, highlight, voice } = state;
+  const r = routeOf(position);
+  const hh = String(hour).padStart(2,'0');
+
+  let out = '';
+  out += 'Build "The Boat" — a single-page SVG of the Curphey family ship, the Transatlantic Chaos, at sea.';
+  out += '\n\n';
+  out += `Scene: ${timeOfDayLabel(hour)} (${hh}:00 GMT), ${weather} conditions, drifting between ${r.from.label} and ${r.to.label}. ${weatherBlurb(weather)}`;
+  out += '\n\n';
+
+  if (hour < 6 || hour >= 20) {
+    out += 'Sky: deep navy with ~90 small stars. The moon arcs across the horizon. Lanterns glow warm at bow, stern, and porthole.';
+  } else if (hour < 8) {
+    out += 'Sky: warm amber dawn light at the horizon, deep violet above. Sun low and rising.';
+  } else if (hour >= 17) {
+    out += 'Sky: dusk gradient — soft orange at the horizon, violet above. Sun setting on the right.';
+  } else {
+    out += 'Sky: mid-blue daylight, sun arcing overhead at the matching hour position.';
+  }
+
+  out += '\n\n';
+  if (highlight === 'none') {
+    out += 'No Curphey is highlighted on first load — the whole ship is in view and the user can hover any of the six souls on deck to dive into their world.';
+  } else {
+    out += `Focused soul: ${FIGURE_NAMES[highlight]}. Draw a pulsing gold ring (oklch-ish ~#d4af37) around them and a small typographic nameplate above.`;
+  }
+
+  out += '\n\n';
+  out += `Logbook voice: ${voiceBlurb(voice)}.`;
+
+  out += '\n\n';
+  out += 'Brand: gold #d4af37 on near-black hull. Playfair Display (display + italic) + Inter (body) + Courier Prime (HUD coords). The hull is lettered "Transatlantic Chaos" in italic gold, mid-keel. Three masts with cream sails. A pennant at each masthead.';
+
+  out += '\n\n';
+  out += "Deck positions: Cara at the stern with a small planter (3-4 daisies, varying colours); Jack mid-deck at an engine hatch with a wrench; [REDACTED] only visible as a silhouette inside the cabin porthole; Gabe at the radio mast with a paper-tape ticker spilling out; Marg the chihuahua on the foredeck, ears up; Mark at the bow with a small CRT marine radar (one green blip pulsing).";
+
+  out += '\n\n';
+  out += 'Reuse existing index.html easter eggs, reskinned to the maritime setting:';
+  out += '\n  · Mark\'s RGB-channel glitch → his radar screen flickers periodically';
+  out += '\n  · Cara\'s daisies → grow slowly out of the stern planter';
+  out += '\n  · Jack\'s Space Invaders → opens when the user clicks the engine hatch';
+  out += '\n  · Gabe\'s stock ticker → scrolls across the paper tape from the radio';
+  out += '\n  · Marg\'s doorbell jumpscare → triggered by ringing the ship\'s bell beside her';
+  out += '\n  · The "all-6-expanded" security overlay → becomes a kraken tentacle breaking the surface, the page shakes once, a typewriter line reads "All Curpheys accounted for. Press R to chart a new course."';
+
+  out += '\n\n';
+  out += 'Mechanics:';
+  out += '\n  · `new Date()` drives sun/moon position, sky gradient, lantern lighting, and the ship\'s horizontal drift between the four ports (LON, BTN, SEA, MFV) on a 24-hour loop.';
+  out += '\n  · Weather is seeded from the current date (deterministic per day) — calm / breezy / stormy / foggy.';
+  out += '\n  · Once a day there\'s a rogue wave; once a week an albatross flyover; once a month the kraken.';
+  out += '\n  · Hover/tap any of the six souls → camera dollies in, deck dims, a logbook page slides up from below with that Curphey\'s entry in the chosen voice.';
+
+  out += '\n\n';
+  out += 'Accessibility floor (carry from index.html): `prefers-reduced-motion` respected for all loops and the ship bob; every focusable element has a gold focus ring; semantic landmarks (`<main>`, `<header>`, `<ul>`); mobile tap-to-expand.';
+
+  document.getElementById('promptBox').textContent = out;
+}
+
+// Wiring
+document.getElementById('hour').addEventListener('input', e => { state.hour = +e.target.value; render(); });
+document.getElementById('position').addEventListener('input', e => { state.position = +e.target.value; render(); });
+document.querySelectorAll('.pill').forEach(p => p.addEventListener('click', () => { state.weather = p.dataset.weather; render(); }));
+document.querySelectorAll('.radio').forEach(r => r.addEventListener('click', () => { state.highlight = r.dataset.highlight; render(); }));
+document.getElementById('voice').addEventListener('change', e => { state.voice = e.target.value; render(); });
+document.querySelectorAll('.preset').forEach(p => {
+  p.addEventListener('click', () => {
+    const ps = PRESETS[p.dataset.preset];
+    if (!ps) return;
+    Object.assign(state, ps);
+    document.getElementById('hour').value = state.hour;
+    document.getElementById('position').value = state.position;
+    render();
+  });
+});
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const txt = document.getElementById('promptBox').textContent;
+  const showCopied = () => {
+    const fb = document.getElementById('copyFeedback');
+    fb.classList.add('show');
+    setTimeout(() => fb.classList.remove('show'), 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(showCopied).catch(legacyCopy);
+  } else {
+    legacyCopy();
+  }
+  function legacyCopy() {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showCopied(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+});
+
+render();
+</script>
+
+</body>
+</html>

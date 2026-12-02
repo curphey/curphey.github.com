@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curphey System · Engineering Schematic · Rev 26.4</title>
+<meta name="description" content="The Curphey Family — engineering schematic, revision 26.4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap">
+<style>
+:root {
+  --paper: #0a0806;
+  --grid: rgba(212,175,55,0.05);
+  --gold: #d4af37;
+  --gold-dim: rgba(212,175,55,0.35);
+  --gold-faint: rgba(212,175,55,0.15);
+  --ink: #e8dfc8;
+  --ink-dim: rgba(232,223,200,0.55);
+  --ink-faint: rgba(232,223,200,0.28);
+  --rule: rgba(212,175,55,0.22);
+  --classified: #c84030;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { color-scheme: dark; }
+body {
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+  color: var(--ink);
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 28px 32px 44px;
+}
+
+/* SHEET */
+.sheet {
+  max-width: 1320px;
+  margin: 0 auto;
+  border: 1px solid var(--gold-dim);
+  background: rgba(10,8,6,0.6);
+  position: relative;
+}
+.sheet::before,
+.sheet::after {
+  content: '';
+  position: absolute;
+  border: 1px solid var(--gold-dim);
+  width: 12px; height: 12px;
+}
+.sheet::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.sheet::after  { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+/* TITLE BLOCK */
+.title-block {
+  border-bottom: 1px solid var(--gold-dim);
+  display: grid;
+  grid-template-columns: 1fr 360px;
+}
+.title-main {
+  padding: 28px 32px 22px;
+  border-right: 1px solid var(--gold-dim);
+}
+.title-main h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 38px;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+.title-main .subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2.2px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+.title-main .crest {
+  display: inline-block;
+  margin-right: 14px;
+  vertical-align: middle;
+  color: var(--gold);
+  font-size: 28px;
+  letter-spacing: 0;
+}
+.title-meta {
+  padding: 18px 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 22px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  align-content: center;
+}
+.title-meta .row { display: flex; justify-content: space-between; gap: 12px; }
+.title-meta .k { color: var(--ink-faint); letter-spacing: 1.5px; text-transform: uppercase; }
+.title-meta .v { color: var(--gold); letter-spacing: 0.5px; }
+
+/* MAIN BODY GRID */
+.body-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+}
+.diagram-area {
+  position: relative;
+  padding: 36px 36px 28px;
+  border-right: 1px solid var(--gold-dim);
+}
+.diagram-area::before {
+  content: 'PLATE I — SYSTEM OVERVIEW';
+  position: absolute;
+  top: 14px; left: 36px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 2.5px;
+  color: var(--ink-faint);
+}
+.diagram-area::after {
+  content: 'SCALE 1:1 · UNITS mm · TOL ±0.5';
+  position: absolute;
+  top: 14px; right: 36px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 2.5px;
+  color: var(--ink-faint);
+}
+
+.diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* COMPONENT STYLES (within SVG) */
+.diagram-svg .comp-box {
+  fill: rgba(20,17,13,0.85);
+  stroke: var(--gold);
+  stroke-width: 0.7;
+  transition: fill 200ms cubic-bezier(0.2,0,0.2,1), stroke-width 200ms cubic-bezier(0.2,0,0.2,1);
+}
+.diagram-svg .comp-group { cursor: default; }
+.diagram-svg .comp-group:hover .comp-box {
+  fill: rgba(40,32,18,0.95);
+  stroke-width: 1.2;
+}
+.diagram-svg .comp-group:hover .comp-name { fill: var(--gold); }
+.diagram-svg .pn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  fill: var(--gold);
+  letter-spacing: 1.2px;
+}
+.diagram-svg .status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  fill: var(--ink-faint);
+  letter-spacing: 1px;
+}
+.diagram-svg .comp-name {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  fill: #e8dfc8;
+  letter-spacing: 0.5px;
+  transition: fill 200ms cubic-bezier(0.2,0,0.2,1);
+}
+.diagram-svg .spec-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.5px;
+  fill: var(--ink-faint);
+  letter-spacing: 1.2px;
+}
+.diagram-svg .spec-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  fill: var(--ink-dim);
+  letter-spacing: 0.4px;
+}
+.diagram-svg .bus { stroke: var(--gold); stroke-width: 1; fill: none; }
+.diagram-svg .bus-thick { stroke: var(--gold); stroke-width: 1.6; fill: none; }
+.diagram-svg .drop { stroke: var(--gold-dim); stroke-width: 0.6; fill: none; stroke-dasharray: none; }
+.diagram-svg .bus-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  fill: var(--gold);
+  letter-spacing: 1.6px;
+}
+.diagram-svg .dim {
+  stroke: var(--ink-faint);
+  stroke-width: 0.4;
+  fill: none;
+}
+.diagram-svg .dim-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  fill: var(--ink-faint);
+  letter-spacing: 1.5px;
+}
+.diagram-svg .callout-circle {
+  fill: var(--paper);
+  stroke: var(--gold);
+  stroke-width: 0.8;
+}
+.diagram-svg .callout-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  fill: var(--gold);
+  font-weight: 500;
+  text-anchor: middle;
+}
+.diagram-svg .leader {
+  stroke: var(--gold-dim);
+  stroke-width: 0.5;
+  fill: none;
+}
+.diagram-svg .photo-frame {
+  stroke: var(--gold);
+  stroke-width: 0.6;
+  fill: var(--paper);
+}
+.diagram-svg .photo-redacted {
+  fill: var(--paper);
+  stroke: var(--classified);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+.diagram-svg .redacted-bar {
+  fill: var(--classified);
+}
+.diagram-svg .status-dot { fill: #4dd66a; }
+.diagram-svg .status-dot.classified { fill: var(--classified); }
+.diagram-svg .bar-fill { fill: var(--gold); }
+.diagram-svg .bar-track { fill: var(--gold-faint); }
+.diagram-svg .gridline { stroke: var(--gold-faint); stroke-width: 0.3; fill: none; }
+.diagram-svg .corner-tick { stroke: var(--gold); stroke-width: 0.8; fill: none; }
+
+/* BOM PANEL */
+.bom-panel {
+  padding: 28px 26px 28px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.panel-h {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gold-dim);
+  margin-bottom: 12px;
+}
+.bom-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.bom-table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--ink-faint);
+  letter-spacing: 1.3px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--gold-faint);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+.bom-table td {
+  padding: 7px 6px 7px 0;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--gold-faint);
+  color: var(--ink-dim);
+}
+.bom-table td.pn { color: var(--gold); letter-spacing: 1.2px; }
+.bom-table td.name { color: var(--ink); font-family: 'Playfair Display', serif; font-style: italic; font-size: 12.5px; letter-spacing: 0.3px; }
+.bom-table td.status-active { color: #4dd66a; font-size: 9.5px; letter-spacing: 1.5px; }
+.bom-table td.status-classified { color: var(--classified); font-size: 9.5px; letter-spacing: 1.5px; }
+.bom-table tr:last-child td { border-bottom: none; }
+.bom-table .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #4dd66a; margin-right: 6px; vertical-align: middle; }
+.bom-table .dot.cls { background: var(--classified); }
+
+.notes-block { margin-top: 24px; }
+.notes-list {
+  list-style: none;
+  counter-reset: noteIdx;
+  font-size: 10.5px;
+  color: var(--ink-dim);
+}
+.notes-list li {
+  counter-increment: noteIdx;
+  position: relative;
+  padding: 6px 0 6px 26px;
+  border-bottom: 1px dashed var(--gold-faint);
+  line-height: 1.55;
+}
+.notes-list li:last-child { border-bottom: none; }
+.notes-list li::before {
+  content: counter(noteIdx, decimal-leading-zero);
+  position: absolute;
+  left: 0; top: 6px;
+  color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* REVISION HISTORY */
+.rev-block {
+  border-top: 1px solid var(--gold-dim);
+  padding: 26px 36px 28px;
+}
+.rev-table { width: 100%; border-collapse: collapse; font-size: 11px; font-family: 'JetBrains Mono', monospace; }
+.rev-table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--ink-faint);
+  letter-spacing: 1.5px;
+  padding: 6px 12px 8px 0;
+  font-size: 9px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold-dim);
+}
+.rev-table td {
+  padding: 8px 12px 8px 0;
+  vertical-align: top;
+  color: var(--ink-dim);
+  border-bottom: 1px solid var(--gold-faint);
+  line-height: 1.5;
+}
+.rev-table td.rev { color: var(--gold); letter-spacing: 1.2px; width: 70px; }
+.rev-table td.date { color: var(--ink); width: 110px; letter-spacing: 1px; }
+.rev-table td.by { color: var(--ink-faint); width: 60px; letter-spacing: 1.5px; text-align: right; }
+.rev-table tr:last-child td { border-bottom: none; }
+.rev-table tr.current td { color: var(--gold); }
+.rev-table tr.current td.rev { background: rgba(212,175,55,0.05); padding-left: 6px; padding-right: 6px; }
+
+/* FOOTER */
+.sheet-footer {
+  border-top: 1px solid var(--gold-dim);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  align-items: center;
+  padding: 14px 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 1.5px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  gap: 24px;
+}
+.sheet-footer .sig {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  text-transform: none;
+}
+.stamp {
+  border: 1.5px solid var(--classified);
+  color: var(--classified);
+  padding: 5px 14px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  transform: rotate(-2.5deg);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* GALLERY LINK — tiny corner anchor back to the live family wall */
+.back-link {
+  position: fixed;
+  bottom: 18px; right: 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--gold-dim);
+  text-decoration: none;
+  text-transform: uppercase;
+  border: 1px solid var(--gold-dim);
+  padding: 7px 12px;
+  background: rgba(10,8,6,0.85);
+  transition: color 180ms cubic-bezier(0.4,0,0.2,1), border-color 180ms cubic-bezier(0.4,0,0.2,1);
+}
+.back-link:hover { color: var(--gold); border-color: var(--gold); }
+.back-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+@media (max-width: 1080px) {
+  .title-block { grid-template-columns: 1fr; }
+  .title-main { border-right: none; border-bottom: 1px solid var(--gold-dim); }
+  .body-grid { grid-template-columns: 1fr; }
+  .diagram-area { border-right: none; border-bottom: 1px solid var(--gold-dim); }
+  .title-meta { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  body { padding: 14px 12px 32px; }
+  .title-main { padding: 22px 20px 18px; }
+  .title-main h1 { font-size: 28px; }
+  .diagram-area { padding: 36px 16px 22px; }
+  .bom-panel, .rev-block { padding: 22px 18px; }
+  .sheet-footer { grid-template-columns: 1fr; gap: 10px; text-align: center; }
+  .sheet-footer .sig { text-align: center; }
+  .stamp { justify-self: center; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 1ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+
+  <!-- TITLE BLOCK -->
+  <header class="title-block">
+    <div class="title-main">
+      <h1><span class="crest">✦</span>Transatlantic Chaos</h1>
+      <div class="subtitle">Curphey System · Engineering Specification · Plate I</div>
+    </div>
+    <div class="title-meta" aria-label="Document metadata">
+      <div class="row"><span class="k">Drawn</span><span class="v">M.Curphey</span></div>
+      <div class="row"><span class="k">Rev</span><span class="v">26.4</span></div>
+      <div class="row"><span class="k">Approved</span><span class="v">M.Curphey</span></div>
+      <div class="row"><span class="k">Date</span><span class="v">2026.05.22</span></div>
+      <div class="row"><span class="k">Scale</span><span class="v">1:1</span></div>
+      <div class="row"><span class="k">Sheet</span><span class="v">1 of 1</span></div>
+      <div class="row"><span class="k">Class</span><span class="v">Personal</span></div>
+      <div class="row"><span class="k">Material</span><span class="v">Family</span></div>
+    </div>
+  </header>
+
+  <!-- BODY: DIAGRAM + BOM/NOTES -->
+  <div class="body-grid">
+
+    <!-- DIAGRAM AREA -->
+    <section class="diagram-area" aria-label="System overview diagram">
+      <svg class="diagram-svg" viewBox="0 0 820 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curphey System schematic — six components connected via Family Bus">
+
+        <!-- Outer corner ticks (drafting convention) -->
+        <g class="corner-tick">
+          <path d="M 4 14 L 4 4 L 14 4"/>
+          <path d="M 806 14 L 816 14 L 816 4 L 806 4"/>
+          <path d="M 4 746 L 4 756 L 14 756"/>
+          <path d="M 806 746 L 816 746 L 816 756 L 806 756"/>
+        </g>
+
+        <!-- Top dimension line -->
+        <g>
+          <line class="dim" x1="60" y1="40" x2="120" y2="40"/>
+          <line class="dim" x1="60" y1="36" x2="60" y2="44"/>
+          <text class="dim-text" x="90" y="34" text-anchor="middle">640.000 mm</text>
+          <line class="dim" x1="700" y1="40" x2="760" y2="40"/>
+          <line class="dim" x1="760" y1="36" x2="760" y2="44"/>
+        </g>
+
+        <!-- Left dimension line -->
+        <g>
+          <line class="dim" x1="34" y1="80" x2="34" y2="180"/>
+          <line class="dim" x1="30" y1="80" x2="38" y2="80"/>
+          <line class="dim" x1="34" y1="600" x2="34" y2="700"/>
+          <line class="dim" x1="30" y1="700" x2="38" y2="700"/>
+          <text class="dim-text" x="22" y="395" text-anchor="middle" transform="rotate(-90 22 395)">760.000 mm</text>
+        </g>
+
+        <!-- ROW 1: MARK + CARA -->
+        <g class="comp-group" id="comp-mark">
+          <rect class="comp-box" x="80" y="70" width="280" height="140"/>
+          <text class="pn" x="90" y="86">P/N · 0x01</text>
+          <circle class="status-dot" cx="338" cy="82" r="3"/>
+          <text class="status" x="332" y="86" text-anchor="end">OPERATIONAL</text>
+          <!-- Photo -->
+          <clipPath id="clip-mark"><rect x="94" y="100" width="68" height="68"/></clipPath>
+          <image href="images/mark.jpg" x="94" y="100" width="68" height="68" clip-path="url(#clip-mark)" preserveAspectRatio="xMidYMid slice"/>
+          <rect class="photo-frame" x="94" y="100" width="68" height="68" fill="none"/>
+          <!-- Specs -->
+          <text class="comp-name" x="174" y="118">M.Curphey</text>
+          <text class="spec-key" x="174" y="133">ROLE</text>
+          <text class="spec-val" x="216" y="133">hacker(7) · cyclist(3) · sailor(0)</text>
+          <text class="spec-key" x="174" y="146">CLOCK</text>
+          <text class="spec-val" x="216" y="146">variable · prefers ≤ 0400h</text>
+          <text class="spec-key" x="174" y="159">CACHE</text>
+          <text class="spec-val" x="216" y="159">enormous · caffeine-cooled</text>
+          <text class="spec-key" x="174" y="172">STATE</text>
+          <rect class="bar-track" x="216" y="166" width="118" height="6"/>
+          <rect class="bar-fill"  x="216" y="166" width="98" height="6"/>
+          <text class="spec-val" x="174" y="195">I/O: crashoverride.com</text>
+          <!-- Callout 2 leader -->
+          <line class="leader" x1="128" y1="100" x2="60" y2="56"/>
+          <circle class="callout-circle" cx="52" cy="50" r="8"/>
+          <text class="callout-num" x="52" y="53">02</text>
+        </g>
+
+        <g class="comp-group" id="comp-cara">
+          <rect class="comp-box" x="440" y="70" width="280" height="140"/>
+          <text class="pn" x="450" y="86">P/N · 0x02</text>
+          <circle class="status-dot" cx="698" cy="82" r="3"/>
+          <text class="status" x="692" y="86" text-anchor="end">OPERATIONAL</text>
+          <clipPath id="clip-cara"><rect x="454" y="100" width="68" height="68"/></clipPath>
+          <image href="images/cara.jpg" x="454" y="100" width="68" height="68" clip-path="url(#clip-cara)" preserveAspectRatio="xMidYMid slice"/>
+          <rect class="photo-frame" x="454" y="100" width="68" height="68" fill="none"/>
+          <text class="comp-name" x="534" y="118">C.Curphey</text>
+          <text class="spec-key" x="534" y="133">ROLE</text>
+          <text class="spec-val" x="576" y="133">businesswoman · head gardener</text>
+          <text class="spec-key" x="534" y="146">SUBSYS</text>
+          <text class="spec-val" x="576" y="146">cultivation · forced-flower mod</text>
+          <text class="spec-key" x="534" y="159">OUTPUT</text>
+          <text class="spec-val" x="576" y="159">pink · white · sea-blue petals</text>
+          <text class="spec-key" x="534" y="172">STATE</text>
+          <rect class="bar-track" x="576" y="166" width="118" height="6"/>
+          <rect class="bar-fill"  x="576" y="166" width="108" height="6"/>
+          <text class="spec-val" x="534" y="195">I/O: albion-consulting.com</text>
+        </g>
+
+        <!-- FAMILY BUS -->
+        <g>
+          <line class="bus-thick" x1="100" y1="245" x2="720" y2="245"/>
+          <line class="bus"       x1="100" y1="252" x2="720" y2="252"/>
+          <!-- Bus terminator dots -->
+          <circle cx="100" cy="248.5" r="3" fill="#d4af37"/>
+          <circle cx="720" cy="248.5" r="3" fill="#d4af37"/>
+          <!-- Bus nameplate -->
+          <rect x="350" y="232" width="120" height="14" fill="#0a0806" stroke="#d4af37" stroke-width="0.6"/>
+          <text class="bus-label" x="410" y="242" text-anchor="middle">FAMILY BUS · v26.0</text>
+          <!-- Drop lines to row 1 -->
+          <line class="drop" x1="220" y1="210" x2="220" y2="245"/>
+          <line class="drop" x1="580" y1="210" x2="580" y2="245"/>
+          <!-- Drop lines to row 2 -->
+          <line class="drop" x1="220" y1="252" x2="220" y2="290"/>
+          <line class="drop" x1="580" y1="252" x2="580" y2="290"/>
+          <!-- Callout 1 -->
+          <line class="leader" x1="500" y1="245" x2="540" y2="218"/>
+          <circle class="callout-circle" cx="550" cy="218" r="8"/>
+          <text class="callout-num" x="550" y="221">01</text>
+        </g>
+
+        <!-- ROW 2: JACK + GABE -->
+        <g class="comp-group" id="comp-jack">
+          <rect class="comp-box" x="80" y="290" width="280" height="140"/>
+          <text class="pn" x="90" y="306">P/N · 0x03</text>
+          <circle class="status-dot" cx="338" cy="302" r="3"/>
+          <text class="status" x="332" y="306" text-anchor="end">OPERATIONAL</text>
+          <clipPath id="clip-jack"><rect x="94" y="320" width="68" height="68"/></clipPath>
+          <image href="images/jack.jpg" x="94" y="320" width="68" height="68" clip-path="url(#clip-jack)" preserveAspectRatio="xMidYMid slice"/>
+          <rect class="photo-frame" x="94" y="320" width="68" height="68" fill="none"/>
+          <text class="comp-name" x="174" y="338">J.Curphey</text>
+          <text class="spec-key" x="174" y="353">ROLE</text>
+          <text class="spec-val" x="216" y="353">engineer · mechanic · gamer(11)</text>
+          <text class="spec-key" x="174" y="366">TORQUE</text>
+          <text class="spec-val" x="216" y="366">47 Nm · sustained</text>
+          <text class="spec-key" x="174" y="379">GPU</text>
+          <text class="spec-val" x="216" y="379">throughput · unlimited</text>
+          <text class="spec-key" x="174" y="392">STATE</text>
+          <rect class="bar-track" x="216" y="386" width="118" height="6"/>
+          <rect class="bar-fill"  x="216" y="386" width="84" height="6"/>
+          <text class="spec-val" x="174" y="415">I/O: hatches · keyboards · throttle</text>
+        </g>
+
+        <g class="comp-group" id="comp-gabe">
+          <rect class="comp-box" x="440" y="290" width="280" height="140"/>
+          <text class="pn" x="450" y="306">P/N · 0x05</text>
+          <circle class="status-dot" cx="698" cy="302" r="3"/>
+          <text class="status" x="692" y="306" text-anchor="end">OPERATIONAL</text>
+          <clipPath id="clip-gabe"><rect x="454" y="320" width="68" height="68"/></clipPath>
+          <image href="images/gabe.jpg" x="454" y="320" width="68" height="68" clip-path="url(#clip-gabe)" preserveAspectRatio="xMidYMid slice"/>
+          <rect class="photo-frame" x="454" y="320" width="68" height="68" fill="none"/>
+          <text class="comp-name" x="534" y="338">G.Curphey</text>
+          <text class="spec-key" x="534" y="353">ROLE</text>
+          <text class="spec-val" x="576" y="353">aspiring businessman</text>
+          <text class="spec-key" x="534" y="366">ORACLE</text>
+          <text class="spec-val" x="576" y="366">markets v3.1 · papertape · VHF</text>
+          <text class="spec-key" x="534" y="379">HAIR</text>
+          <text class="spec-val" x="576" y="379">stability ±2 dB · output 10/10</text>
+          <text class="spec-key" x="534" y="392">STATE</text>
+          <rect class="bar-track" x="576" y="386" width="118" height="6"/>
+          <rect class="bar-fill"  x="576" y="386" width="118" height="6"/>
+          <text class="spec-val" x="534" y="415">I/O: markets · ticker · spreadsheet</text>
+        </g>
+
+        <!-- AUX BUS -->
+        <g>
+          <line class="bus" x1="160" y1="468" x2="660" y2="468"/>
+          <circle cx="160" cy="468" r="2.4" fill="#d4af37"/>
+          <circle cx="660" cy="468" r="2.4" fill="#d4af37"/>
+          <rect x="335" y="458" width="150" height="14" fill="#0a0806" stroke="#d4af37" stroke-width="0.5"/>
+          <text class="bus-label" x="410" y="468" text-anchor="middle">DOMESTIC SUBSYSTEM</text>
+          <!-- Bridge from Family Bus -->
+          <line class="drop" x1="410" y1="252" x2="410" y2="430"/>
+          <text class="spec-key" x="416" y="370" >bridge 0x0a</text>
+          <line class="drop" x1="220" y1="430" x2="220" y2="468"/>
+          <line class="drop" x1="580" y1="430" x2="580" y2="468"/>
+          <line class="drop" x1="220" y1="468" x2="220" y2="510"/>
+          <line class="drop" x1="580" y1="468" x2="580" y2="510"/>
+        </g>
+
+        <!-- ROW 3: REDACTED + MARG -->
+        <g class="comp-group" id="comp-redacted">
+          <rect class="comp-box" x="80" y="510" width="280" height="140" stroke-dasharray="3 2"/>
+          <text class="pn" x="90" y="526" fill="#c84030">P/N · 0x04</text>
+          <circle class="status-dot classified" cx="338" cy="522" r="3"/>
+          <text class="status" x="332" y="526" text-anchor="end" fill="#c84030">CLASSIFIED</text>
+          <!-- Redacted photo -->
+          <rect class="photo-redacted" x="94" y="540" width="68" height="68"/>
+          <rect class="redacted-bar" x="98" y="568" width="60" height="12"/>
+          <text class="comp-name" x="174" y="558">[REDACTED]</text>
+          <text class="spec-key" x="174" y="573">ROLE</text>
+          <text class="spec-val" x="216" y="573" fill="#c84030">█████████</text>
+          <text class="spec-key" x="174" y="586">CIPHER</text>
+          <text class="spec-val" x="216" y="586" fill="#c84030">AES-256 · key withheld</text>
+          <text class="spec-key" x="174" y="599">ACCESS</text>
+          <text class="spec-val" x="216" y="599" fill="#c84030">denied · see note 03</text>
+          <text class="spec-key" x="174" y="612">STATE</text>
+          <rect class="bar-track" x="216" y="606" width="118" height="6"/>
+          <rect x="216" y="606" width="58" height="6" fill="#c84030"/>
+          <text class="spec-val" x="174" y="635" fill="#c84030">I/O: ████████████████</text>
+          <!-- Callout 3 -->
+          <line class="leader" x1="80" y1="510" x2="60" y2="490"/>
+          <circle class="callout-circle" cx="52" cy="484" r="8"/>
+          <text class="callout-num" x="52" y="487">03</text>
+        </g>
+
+        <g class="comp-group" id="comp-marg">
+          <rect class="comp-box" x="440" y="510" width="280" height="140"/>
+          <text class="pn" x="450" y="526">P/N · 0x06</text>
+          <circle class="status-dot" cx="698" cy="522" r="3"/>
+          <text class="status" x="692" y="526" text-anchor="end">OPERATIONAL</text>
+          <clipPath id="clip-marg"><rect x="454" y="540" width="68" height="68"/></clipPath>
+          <image href="images/marg.jpg" x="454" y="540" width="68" height="68" clip-path="url(#clip-marg)" preserveAspectRatio="xMidYMid slice"/>
+          <rect class="photo-frame" x="454" y="540" width="68" height="68" fill="none"/>
+          <text class="comp-name" x="534" y="558">Marg</text>
+          <text class="spec-key" x="534" y="573">CLASS</text>
+          <text class="spec-val" x="576" y="573">canis curpheyi · chihuahua</text>
+          <text class="spec-key" x="534" y="586">ACOUSTIC</text>
+          <text class="spec-val" x="576" y="586">90 dB peak · 20 m range</text>
+          <text class="spec-key" x="534" y="599">DUTY</text>
+          <text class="spec-val" x="576" y="599">perimeter watch · lifetime</text>
+          <text class="spec-key" x="534" y="612">STATE</text>
+          <rect class="bar-track" x="576" y="606" width="118" height="6"/>
+          <rect class="bar-fill"  x="576" y="606" width="118" height="6"/>
+          <text class="spec-val" x="534" y="635">I/O: bark · paw · loyalty</text>
+          <!-- Callout 4 -->
+          <line class="leader" x1="720" y1="510" x2="760" y2="490"/>
+          <circle class="callout-circle" cx="768" cy="484" r="8"/>
+          <text class="callout-num" x="768" y="487">04</text>
+        </g>
+
+        <!-- North arrow + scale -->
+        <g transform="translate(770, 710)">
+          <line class="bus" x1="0" y1="0" x2="0" y2="-22"/>
+          <path d="M -4 -16 L 0 -22 L 4 -16 Z" fill="#d4af37"/>
+          <text class="dim-text" x="0" y="6" text-anchor="middle">N</text>
+        </g>
+        <g transform="translate(40, 710)">
+          <line class="dim" x1="0" y1="0" x2="60" y2="0"/>
+          <line class="dim" x1="0" y1="-3" x2="0" y2="3"/>
+          <line class="dim" x1="30" y1="-3" x2="30" y2="3"/>
+          <line class="dim" x1="60" y1="-3" x2="60" y2="3"/>
+          <text class="dim-text" x="0" y="14">0</text>
+          <text class="dim-text" x="30" y="14" text-anchor="middle">30</text>
+          <text class="dim-text" x="60" y="14" text-anchor="end">60 mm</text>
+        </g>
+
+      </svg>
+    </section>
+
+    <!-- BOM + NOTES SIDEBAR -->
+    <aside class="bom-panel" aria-label="Bill of materials and notes">
+      <div class="panel-h">Bill of Materials</div>
+      <table class="bom-table">
+        <thead>
+          <tr>
+            <th style="width: 48px;">P/N</th>
+            <th>Name</th>
+            <th style="width: 60px; text-align: right;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="pn">0x01</td><td class="name">M.Curphey</td><td class="status-active" style="text-align:right;"><span class="dot"></span>ACTIVE</td></tr>
+          <tr><td class="pn">0x02</td><td class="name">C.Curphey</td><td class="status-active" style="text-align:right;"><span class="dot"></span>ACTIVE</td></tr>
+          <tr><td class="pn">0x03</td><td class="name">J.Curphey</td><td class="status-active" style="text-align:right;"><span class="dot"></span>ACTIVE</td></tr>
+          <tr><td class="pn">0x04</td><td class="name">[REDACTED]</td><td class="status-classified" style="text-align:right;"><span class="dot cls"></span>CLSF.</td></tr>
+          <tr><td class="pn">0x05</td><td class="name">G.Curphey</td><td class="status-active" style="text-align:right;"><span class="dot"></span>ACTIVE</td></tr>
+          <tr><td class="pn">0x06</td><td class="name">Marg</td><td class="status-active" style="text-align:right;"><span class="dot"></span>ACTIVE</td></tr>
+        </tbody>
+      </table>
+
+      <div class="notes-block">
+        <div class="panel-h">Notes</div>
+        <ol class="notes-list">
+          <li>Family Bus operates at 12VDC with caffeine-cooled processors. Latency variable, generally tolerable.</li>
+          <li>Component 0x01 may run at clock speeds inconsistent with prevailing daylight. This is by design.</li>
+          <li>Subject 0x04 requires written authorisation for inspection. Photographic capture prohibited.</li>
+          <li>Acoustic alarms (0x06) may activate without warning. Earplugs recommended near doorbell events.</li>
+          <li>Cultivation module (0x02) must not be moved during active bloom cycle. See sub-schematic Plate II.</li>
+          <li>Engine bay (0x03) is intermittently accessible. Knock first. Bring snacks.</li>
+        </ol>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- REVISION HISTORY -->
+  <section class="rev-block" aria-label="Revision history">
+    <div class="panel-h">Revision History</div>
+    <table class="rev-table">
+      <thead>
+        <tr>
+          <th>Rev</th>
+          <th>Date</th>
+          <th>Description</th>
+          <th style="text-align:right;">By</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="rev">1.0</td>
+          <td class="date">2007 · MMVII</td>
+          <td>Initial Curphey assembly. Two operators commissioned (0x01 + 0x02). Family Bus v1.0 brought online over a transatlantic span.</td>
+          <td class="by">M.C.</td>
+        </tr>
+        <tr>
+          <td class="rev">1.1</td>
+          <td class="date">2008</td>
+          <td>First child subsystem (0x03) deployed. Initial cache warm-up phase. Sleep schedule of 0x01 reformatted.</td>
+          <td class="by">M.C.</td>
+        </tr>
+        <tr>
+          <td class="rev">1.2</td>
+          <td class="date">2011</td>
+          <td>Second child subsystem (0x05) deployed. Aspiring-businessman firmware loaded at boot. Hair module pre-installed.</td>
+          <td class="by">M.C.</td>
+        </tr>
+        <tr>
+          <td class="rev">1.3</td>
+          <td class="date">2014</td>
+          <td>Third subsystem (0x04) deployed. Subsequent telemetry classified at subject's request. Encrypted at rest, encrypted in motion.</td>
+          <td class="by">M.C.</td>
+        </tr>
+        <tr>
+          <td class="rev">2.0</td>
+          <td class="date">2017</td>
+          <td>Domestic acoustic companion (0x06) commissioned. AUX Bus brought online to handle bark-mode interrupts.</td>
+          <td class="by">M.C.</td>
+        </tr>
+        <tr>
+          <td class="rev">2.1</td>
+          <td class="date">2020</td>
+          <td>Family Bus upgraded to v25 (pandemic patch). All components co-located. Throughput increased; tolerance decreased.</td>
+          <td class="by">M.C.</td>
+        </tr>
+        <tr>
+          <td class="rev">25.0</td>
+          <td class="date">2024</td>
+          <td>Mid-life refactor. Cultivation module (0x02) repositioned. Engine bay (0x03) added GPU subsystem.</td>
+          <td class="by">M.C.</td>
+        </tr>
+        <tr class="current">
+          <td class="rev">26.4</td>
+          <td class="date">2026.05.22</td>
+          <td>Current revision. All subsystems operational. Stern garden in bloom. Engine bay stable. Markets bullish on G.Curphey hair.</td>
+          <td class="by">M.C.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- FOOTER / SIGNATURES -->
+  <footer class="sheet-footer">
+    <div>
+      <div>Drawn</div>
+      <div class="sig">M. Curphey</div>
+    </div>
+    <div>
+      <div>Approved</div>
+      <div class="sig">M. Curphey</div>
+    </div>
+    <div>
+      <div>Witnessed</div>
+      <div class="sig">Marg ·  𓃢</div>
+    </div>
+    <div class="stamp">CONFIDENTIAL · DOMESTIC USE</div>
+  </footer>
+
+</main>
+
+<a class="back-link" href="index.html">← Gallery</a>
+
+</body>
+</html>

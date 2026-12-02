@@ -1,0 +1,32 @@
+# Sculptural lagoon and marine life
+
+Generated with the built-in image generation tool. Background reference: the right-hand panel of the approved modern catamaran comparison. All scenes and wildlife are generated assets; no family photographs or location data are used. The scene is a composited 2D canvas experience using 3D-style backgrounds, not a real-time 3D model.
+
+Backgrounds: `assets/sculptural-{sunshine,rain,storm}.webp`.
+Transparent sprites: `assets/butterflyfish.webp`, `assets/sea-turtle.webp`, `assets/reef-shark.webp`.
+
+## sunshine
+
+Use case: stylized-concept. Reference: ONLY the RIGHT HALF of the provided diptych is approved. Create ONE full-width wide landscape 16:9 image in exactly that right-hand contemporary sculptural near-photorealistic 3D style. Do not reproduce the left graphic style or the split. A modern white Excess-14-inspired twin-hull performance catamaran moored in a secluded French Polynesian bay: streamlined low coachroof, dark glazing, single slender mast, sails fully furled, central foredeck, bridle attached to one small coral-red buoy. Contemporary smooth realistic materials, precise geometric modeling, clean warm white hulls and glossy aquamarine water. NO paint texture, line drawing, vintage aesthetic, illustration brush strokes or grain. Sophisticated natural photographic light, modern high-end digital art.
+Composition: slightly elevated viewpoint from the bows, enough to see clear shallow water around and in front of boat. Boat centered, maximum width about 28% of full image, waterline at 61% height, mast top comfortably within image at 7% height. White hulls and coral buoy around central area. Reflections below boat. Leave the lower 30% as beautiful mostly open translucent turquoise water over pale sand, for marine animals animated separately. Subtle underwater light patterns, not dense coral. Palm island to left background, lush angular volcanic mountain farther back to left, distant soft hills right. Horizon near 39% height. Bright sunshine, calm water, clear azure sky. NO fish, turtle, shark or other marine animals baked into image. No people, text, logos, borders or UI. The boat is moored, no sails up. Single unified full-screen artwork, not a diptych.
+
+## fish
+
+Use case: photorealistic-natural. Asset: transparent cutout sprite for an underwater scene. ONE anatomically realistic yellow-and-black tropical butterflyfish seen from above and slightly to its side at about 45 degrees looking down, swimming horizontally toward the RIGHT. Head at right, tail at left. Beautiful natural yellow fins, black stripes and cream body, detailed realistic scales, translucent delicate fins. Natural underwater photographic appearance under soft diffuse tropical light. Entire fish including all fins within frame. Subject takes about 75% of image width, centered. No stylization, no cartoon eyes, no outlines, no 3D toy appearance. Isolate the fish alone on a genuinely TRANSPARENT background with clean alpha. No water, seabed, shadows outside fish, bubbles, labels, text or frame. Landscape composition.
+
+## turtle
+
+Use case: photorealistic-natural. Asset: transparent cutout sprite for an underwater scene. ONE anatomically realistic green sea turtle viewed from above, slightly obliquely, swimming horizontally toward the RIGHT; head to right, small tail to left. Full natural olive-brown patterned shell, realistic scale pattern on head and flippers, two long front flippers extended diagonally outward and two smaller rear flippers. Flippers should be clearly separated from shell edges for subtle later animation. Natural photographic color and fine realistic texture, soft diffuse tropical underwater light. Full turtle and all four flippers visible, takes about 75% of image width, centered. Not illustration, not stylized, no cartoon eyes, no exaggerated cute proportions. Isolated alone on genuinely TRANSPARENT background with clean alpha. No water, seabed, external shadows, bubbles, text or frame. Landscape composition.
+
+## shark
+
+Use case: photorealistic-natural. Asset: transparent cutout sprite for an underwater scene. ONE anatomically realistic small blacktip reef shark viewed directly from above, head pointing RIGHT and tail LEFT, horizontal relaxed swimming pose. Elegant streamlined gray-brown back, natural black tips on dorsal and pectoral fins, realistic pale flank edges, clearly defined pectoral fins and asymmetric shark tail. Natural wildlife photographic quality, fine realistic skin texture, soft tropical underwater light. Calm graceful animal, no exposed teeth or aggression. Entire shark including tail and all fins visible, 80% width of landscape image, centered. No cartoon style or drawn outlines. Isolated alone on genuinely TRANSPARENT background, clean alpha. No water, shadows outside shark, seabed, other animals, bubbles, labels, text or border.
+
+## Rain
+
+Edit this image ONLY in weather and lighting. Preserve exact 1672x941 framing, catamaran shape and location, white twin hulls, furled sails, rigging, central red mooring buoy, island silhouettes and composition. Keep the approved RIGHT-HAND-reference contemporary clean near-photorealistic sculptural 3D visual language, NO painterly textures or illustration outlines. A passing tropical rain shower: silver-gray clouds, soft diffuse natural daylight, mist on the mountain, slightly rippled turquoise water with less seabed visibility, wet hulls and clean soft reflections. No foreground rain streaks, they will be animated. No animals, no people, no lettering, no lightning. Boat remains stationary moored with sails furled. Do not crop or move anything.
+
+## Storm
+
+Edit this image ONLY in weather and lighting. Preserve exact 1672x941 framing, catamaran shape and location, white twin hulls, furled sails, rigging, red mooring buoy, island silhouettes and composition. Keep the approved modern near-photorealistic sculptural 3D art language, realistic clean materials, NO painted texture or illustration. An intense tropical storm: huge dark slate-blue shelf clouds, distant rain curtains, moody petrol-green lagoon with short wind-whipped waves and whitecaps, rain haze over the mountain, palms bending gently, subtle warm cabin light in the boat windows. No huge waves, no damage, no lightning flashes, no foreground rain streaks (animated separately). The foreground is darker murky water. No animals, people, lettering or extra objects. Boat remains securely moored, sails furled. Do not crop or move anything.
+

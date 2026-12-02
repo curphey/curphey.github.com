@@ -1,0 +1,13 @@
+:root {
+  --color-ink: #233b3d;
+  --color-paper: #f6f2e8;
+  --color-soft: #e1dfd4;
+  --color-accent: #e8c898;
+  --color-shadow: #12232a;
+  --color-focus: #f5cf86;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-scene: 1600ms;
+  --space-edge: clamp(24px, 4vw, 64px);
+}

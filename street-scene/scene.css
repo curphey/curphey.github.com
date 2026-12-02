@@ -1,0 +1,61 @@
+/* Contemporary sculptural anchorage · occasional marine life · restrained motion */
+@import url("tokens.css");
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: clip; }
+body { background: var(--color-ink); color: var(--color-paper); font: 16px/1.4 var(--font-body); -webkit-font-smoothing: antialiased; font-kerning: normal; text-rendering: optimizeLegibility; }
+button { font: inherit; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 5px; }
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+.scene { position: relative; isolation: isolate; min-height: 520px; height: 100svh; overflow: clip; }
+.artwork, .scene-image, .atmosphere, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.artwork { z-index: -2; }
+.scene-image { object-fit: cover; object-position: 50% 0%; opacity: 0; transition: opacity var(--dur-scene) var(--ease-out); }
+.scene-image.is-visible { opacity: 1; }
+.atmosphere { pointer-events: none; }
+.shade { z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(18 35 42 / 65%), rgb(18 35 42 / 50%) 18%, transparent 40%, transparent 66%, rgb(18 35 42 / 66%)); }
+.masthead { position: absolute; top: max(var(--space-edge), env(safe-area-inset-top)); left: var(--space-edge); }
+h1 { margin: 0; font: 400 clamp(40px, 4vw, 60px)/1.08 var(--font-display); text-shadow: 0 1px 16px rgb(18 35 42 / 24%); }
+.title-dot { color: var(--color-accent); }
+.masthead p { margin: 12px 0 0; font-size: 14px; color: var(--color-paper); }
+.scene-footer { position: absolute; bottom: max(32px, env(safe-area-inset-bottom)); left: var(--space-edge); right: var(--space-edge); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.motion-control { min-height: 44px; padding: 10px 14px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgb(246 242 232 / 24%); border-radius: 999px; background: var(--color-ink); color: var(--color-paper); cursor: pointer; font-size: 13px; white-space: nowrap; }
+.motion-control:hover:not(:disabled) { background: var(--color-shadow); }
+.play-icon { display: none; }
+.motion-control[aria-pressed="true"] .pause-icon { display: none; }
+.motion-control[aria-pressed="true"] .play-icon { display: block; }
+.motion-control:disabled .play-icon { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.no-script { position: absolute; bottom: 32px; left: var(--space-edge); right: var(--space-edge); font-size: 14px; }
+@media (max-width: 600px) {
+  .masthead { top: max(32px, env(safe-area-inset-top)); }
+  .scene-footer { flex-direction: column; align-items: center; gap: 16px; bottom: max(24px, env(safe-area-inset-bottom)); }
+  .invitation { text-align: center; margin-left: 0; }
+  .mood-options button { padding: 10px 13px; gap: 7px; font-size: 13px; }
+  .motion-control { font-size: 12px; min-height: 44px; padding: 8px 12px; }
+}
+@media (max-width: 350px) {
+  .scene-footer { left: 12px; right: 12px; }
+  .mood-options button { padding: 10px 10px; }
+}
+/* Preserve both hulls on narrow screens, fading the foreground into the page. */
+@media (max-aspect-ratio: 1/1) {
+  .artwork { height: min(100%, 150vw); }
+  .artwork::after { content: ""; position: absolute; inset: auto 0 0; height: 140px; pointer-events: none; background: linear-gradient(transparent, var(--color-ink)); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .scene { min-height: 320px; }
+  .masthead { top: 20px; }
+  h1 { font-size: 36px; }
+  .masthead p { margin-top: 6px; }
+  .scene-footer { bottom: 16px; flex-direction: row; align-items: flex-end; }
+  .invitation { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-image { transition: none; }
+  .mood-options button:active { transform: none; }
+}
+
+.scene-footer { justify-content: flex-end; }

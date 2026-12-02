@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400&display=swap">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #000; min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; transition: background 2s ease; }
+  body { background: #000; min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; transition: background 600ms cubic-bezier(0.4, 0, 0.2, 1); }
 
   /* DAY MODE — warm natural light */
   body.daytime {
@@ -124,7 +124,7 @@
     color: rgba(212,175,55,0.45);
     margin-top: 4px;
   }
-  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 960px; margin: 0 auto; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 960px; margin: 0 auto; list-style: none; padding: 0; }
 
   .frame {
     position: relative;
@@ -226,7 +226,7 @@
   .daisy-blue .petal { background:#7eb8e0; }
 
   /* JACK PLAY BUTTON */
-  .frame-jack .disc-label { transition: all 0.3s ease; cursor: default; }
+  .frame-jack .disc-label { transition: background 250ms cubic-bezier(0.2,0,0.2,1), border-color 250ms cubic-bezier(0.2,0,0.2,1), box-shadow 250ms cubic-bezier(0.2,0,0.2,1); cursor: default; }
   .frame-jack.expanded .disc-label { background: radial-gradient(circle, #cc0000, #880000); border-color: #ff2222; cursor: pointer; box-shadow: 0 0 12px rgba(255,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2); animation: btnPulse 1.5s ease-in-out infinite; }
   .frame-jack.expanded .disc-label-name { color: #fff; font-size: 6px; letter-spacing: 2px; }
   .frame-jack.expanded .disc-label-hole { display: none; }
@@ -280,7 +280,7 @@
   .frame-marg .disc-metal { filter: brightness(1.1) saturate(1.15); }
 
   /* MARG DOORBELL */
-  .frame-marg .disc-label { transition: all 0.3s ease; cursor: default; }
+  .frame-marg .disc-label { transition: background 250ms cubic-bezier(0.2,0,0.2,1), border-color 250ms cubic-bezier(0.2,0,0.2,1), box-shadow 250ms cubic-bezier(0.2,0,0.2,1); cursor: default; }
   .frame-marg.expanded .disc-label { background: radial-gradient(circle, #f5e6c8, #c9a530); border-color: #d4af37; cursor: pointer; box-shadow: 0 0 8px rgba(212,175,55,0.5), inset 0 2px 4px rgba(0,0,0,0.3), inset 0 -1px 0 rgba(255,255,255,0.2); }
   .frame-marg.expanded .disc-label-name { color: #3a2a0a; font-size: 4px; letter-spacing: 1.5px; }
   .frame-marg.expanded .disc-label-hole { display: none; }
@@ -407,12 +407,52 @@
   .sec-overlay.night .sec-crosshair::before { width:1px; height:60px; left:50%; top:-5px; background:rgba(0,255,65,0.04); }
   .sec-overlay.night .sec-crosshair::after { height:1px; width:60px; top:50%; left:-5px; background:rgba(0,255,65,0.04); }
 
-  @media(max-width:700px){.gallery-grid{grid-template-columns:repeat(2,1fr);gap:16px;}}
-  @media(max-width:450px){.gallery-grid{grid-template-columns:1fr;max-width:300px;}}
+  @media(max-width:700px){.gallery-grid{grid-template-columns:repeat(2,1fr);gap:16px;}.frame.expanded{transform:scale(1.4);}}
+  @media(max-width:450px){.gallery-grid{grid-template-columns:1fr;max-width:300px;}.frame.expanded{transform:scale(1.08);}body{display:block;align-items:initial;padding:24px 0;}}
+
+  /* FOCUS — keyboard ring */
+  .frame { outline: none; }
+  .frame:focus-visible { outline: 2px solid #d4af37; outline-offset: 6px; }
+  .disc-label[tabindex]:focus-visible { outline: 2px solid #d4af37; outline-offset: 3px; }
+  .si-close:focus-visible { outline: 1px solid #00ff41; color: #fff; }
+
+  /* CATALOGUE NUMBERS — outside the matte, lower-left */
+  .cat-num { position: absolute; left: 2px; bottom: -16px; font-family: 'Courier New', monospace; font-size: 8px; letter-spacing: 1.5px; color: rgba(212,175,55,0.42); text-transform: uppercase; user-select: none; pointer-events: none; }
+  .gallery-grid { row-gap: 36px; }
+
+  /* FINAL CARD — gold rule + typewriter, shown when all 6 expanded */
+  .final-card { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 60; pointer-events: none; opacity: 0; transition: opacity 600ms cubic-bezier(0.4,0,0.2,1); text-align: center; font-family: 'Playfair Display', serif; }
+  .final-card.show { opacity: 1; }
+  .final-rule { width: 0; height: 1px; background: linear-gradient(90deg, transparent, #d4af37, transparent); margin: 0 auto 10px; transition: width 900ms cubic-bezier(0.4,0,0.2,1); }
+  .final-card.show .final-rule { width: 280px; }
+  .final-text { font-size: 11px; letter-spacing: 4px; color: #d4af37; text-transform: uppercase; white-space: nowrap; }
+  .final-text::after { content: '_'; animation: caret 1s steps(1) infinite; opacity: 0.6; }
+  @keyframes caret { 0%,50%{opacity:0.6;} 51%,100%{opacity:0;} }
+  .final-hint { font-family: 'Courier New', monospace; font-size: 8px; letter-spacing: 2px; color: rgba(212,175,55,0.45); margin-top: 8px; text-transform: uppercase; }
+  .final-hint kbd { border: 1px solid rgba(212,175,55,0.4); padding: 1px 5px; border-radius: 2px; font-family: inherit; font-size: 7px; }
+
+  /* REDUCED MOTION — respect user preference */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
+      transition-duration: 150ms !important;
+    }
+    .frame { transition: transform 150ms linear, box-shadow 150ms linear; }
+    .mark-glitch-canvas, .mask-channel, .mark-tear { display: none !important; }
+    .ticker-track { transform: none !important; }
+    .paw { opacity: 0 !important; }
+    .daisy-leaf, .daisy-head { opacity: 0.7 !important; transform: translateX(-50%) scale(1) !important; }
+    .marg-angry.active img { transform: scale(1) !important; opacity: 1 !important; animation: none !important; }
+    body { transition: background 200ms linear !important; }
+    .sec-rec-dot { animation: none !important; opacity: 0.7 !important; }
+    .final-text::after { animation: none !important; opacity: 0.4 !important; }
+  }
 </style>
 </head>
 <body>
-<div class="sec-overlay" id="secOverlay">
+<div class="sec-overlay" id="secOverlay" aria-hidden="true">
   <div class="sec-scanlines"></div>
   <div class="sec-vignette"></div>
   <div class="sec-corner tl"></div><div class="sec-corner tr"></div><div class="sec-corner bl"></div><div class="sec-corner br"></div>
@@ -421,19 +461,19 @@
   <div class="sec-crosshair"></div>
   <div class="sec-timestamp" id="secTimestamp"></div>
 </div>
-<div class="wall">
-  <div class="gallery-title">
+<main class="wall">
+  <header class="gallery-title">
     <div class="label-logo">
       <span class="label-name">Transatlantic Chaos</span>
       <span class="label-tagline">Records · Est. MM–MMXXVI</span>
     </div>
     <div class="label-divider"></div>
     <div class="sub">London · Brighton · Seattle · Mill Valley · Brighton · The World's Oceans</div>
-  </div>
-  <div class="gallery-grid">
+  </header>
+  <ul class="gallery-grid" role="list">
 
     <!-- MARK -->
-    <div class="frame frame-mark">
+    <li class="frame frame-mark" tabindex="0" role="button" aria-expanded="false" aria-label="Mark Curphey — hacker, software developer, cyclist, aspiring sailor">
       <div class="matte" id="markMatte">
         <div class="glass"></div>
         <canvas class="mark-glitch-canvas" id="markNoise"></canvas>
@@ -447,10 +487,11 @@
           <div class="plaque"><div class="plaque-title">Presented to</div><div class="plaque-name">Mark Curphey</div><div class="plaque-detail">Hacker, Software Developer,<br>Cyclist &amp; Aspiring Sailor</div></div>
         </div>
       </div>
-    </div>
+      <span class="cat-num" aria-hidden="true">CAT.001</span>
+    </li>
 
     <!-- CARA -->
-    <div class="frame frame-cara">
+    <li class="frame frame-cara" tabindex="0" role="button" aria-expanded="false" aria-label="Cara Curphey — businesswoman and head gardener, for services to horticulture">
       <div class="matte">
         <div class="glass"></div>
         <div class="flower-bed">
@@ -479,10 +520,11 @@
           <div class="plaque"><div class="plaque-title">Presented to</div><div class="plaque-name">Cara Curphey</div><div class="plaque-detail">Businesswoman &amp; Head Gardener<br>For services to horticulture</div></div>
         </div>
       </div>
-    </div>
+      <span class="cat-num" aria-hidden="true">CAT.002</span>
+    </li>
 
     <!-- JACK -->
-    <div class="frame frame-jack">
+    <li class="frame frame-jack" tabindex="0" role="button" aria-expanded="false" aria-label="Jack Curphey — engineer, mechanic, hardcore gamer">
       <div class="matte">
         <div class="glass"></div>
         <div class="disc-area"><div class="disc"><div class="disc-metal"></div><div class="disc-grooves"></div><div class="disc-streak"></div><div class="disc-glow"></div><div class="disc-rim"></div><div class="disc-label" id="jackPlayBtn"><div class="disc-label-name">Jack</div><div class="disc-label-hole"></div></div></div></div>
@@ -491,10 +533,11 @@
           <div class="plaque"><div class="plaque-title">Presented to</div><div class="plaque-name">Jack Curphey</div><div class="plaque-detail">Engineer, Mechanic<br>&amp; Hardcore Gamer</div></div>
         </div>
       </div>
-    </div>
+      <span class="cat-num" aria-hidden="true">CAT.003</span>
+    </li>
 
     <!-- REDACTED (our shyest Curphey) -->
-    <div class="frame frame-redacted">
+    <li class="frame frame-redacted" tabindex="0" role="button" aria-expanded="false" aria-label="Redacted Curphey — identity withheld at subject's request, whereabouts unknown">
       <div class="matte">
         <div class="glass"></div>
         <div class="disc-area"><div class="disc"><div class="disc-metal"></div><div class="disc-grooves"></div><div class="disc-streak"></div><div class="disc-glow"></div><div class="disc-rim"></div><div class="disc-label"><div class="disc-label-name">████</div><div class="disc-label-hole"></div></div></div></div>
@@ -508,10 +551,11 @@
           <div class="plaque"><div class="plaque-title">Presented to</div><div class="plaque-name">[REDACTED] Curphey</div><div class="plaque-detail">Identity withheld at subject's request.<br>Whereabouts unknown.</div></div>
         </div>
       </div>
-    </div>
+      <span class="cat-num" aria-hidden="true">CAT.███</span>
+    </li>
 
     <!-- GABE -->
-    <div class="frame frame-gabe">
+    <li class="frame frame-gabe" tabindex="0" role="button" aria-expanded="false" aria-label="Gabe Curphey — aspiring businessman">
       <div class="matte">
         <div class="glass"></div>
         <div class="disc-area"><div class="disc"><div class="disc-metal"></div><div class="disc-grooves"></div><div class="disc-streak"></div><div class="disc-glow"></div><div class="disc-rim"></div><div class="disc-label"><div class="disc-label-name">Gabe</div><div class="disc-label-hole"></div></div></div></div>
@@ -520,10 +564,11 @@
           <div class="plaque"><div class="plaque-title">Presented to</div><div class="plaque-name">Gabe Curphey</div><div class="plaque-detail">Aspiring Businessman</div><div class="ticker-container"><div class="ticker-track" id="tickerTrack"></div></div></div>
         </div>
       </div>
-    </div>
+      <span class="cat-num" aria-hidden="true">CAT.005</span>
+    </li>
 
     <!-- MARG -->
-    <div class="frame frame-marg">
+    <li class="frame frame-marg" tabindex="0" role="button" aria-expanded="false" aria-label="Marg — loyal chihuahua, lifetime achievement award">
       <div class="matte">
         <div class="glass"></div>
         <div class="marg-angry" id="margAngry"><img src="images/marg-angry.png" alt="Angry Marg"></div>
@@ -535,9 +580,17 @@
           <div class="plaque"><div class="plaque-title">Presented to</div><div class="plaque-name">Marg</div><div class="plaque-detail">Loyal Chihuahua<br>Lifetime Achievement Award</div></div>
         </div>
       </div>
-    </div>
+      <span class="cat-num" aria-hidden="true">CAT.006</span>
+    </li>
 
-  </div>
+  </ul>
+</main>
+
+<!-- FINAL CARD — appears when all six frames have been expanded -->
+<div class="final-card" id="finalCard" aria-live="polite">
+  <div class="final-rule"></div>
+  <div class="final-text" id="finalText"></div>
+  <div class="final-hint">press <kbd>R</kbd> to randomise</div>
 </div>
 
 <!-- SPACE INVADERS MODAL -->
@@ -552,52 +605,141 @@
 
 <script>
 // MARK GLITCH
-(function(){var canvas=document.getElementById('markNoise'),matte=document.getElementById('markMatte'),maskR=document.getElementById('maskR'),maskG=document.getElementById('maskG'),maskB=document.getElementById('maskB'),tears=[document.getElementById('tear1'),document.getElementById('tear2'),document.getElementById('tear3'),document.getElementById('tear4')];function sizeCanvas(){canvas.width=matte.offsetWidth;canvas.height=matte.offsetHeight;}sizeCanvas();window.addEventListener('resize',sizeCanvas);var ctx=canvas.getContext('2d'),glitching=false,glitchEnd=0;function drawNoise(){var w=canvas.width,h=canvas.height,imgData=ctx.createImageData(w,h),d=imgData.data;for(var i=0;i<d.length;i+=4){var v=Math.random()*255;d[i]=v;d[i+1]=v;d[i+2]=v;d[i+3]=50;}ctx.putImageData(imgData,0,0);}function fireTear(t){var y=Math.random()*100,h=2+Math.random()*8,o=(Math.random()-0.5)*12;t.style.top=y+'%';t.style.height=h+'px';t.style.opacity='1';t.style.transform='translateX('+o+'px)';t.style.background='rgba(129,244,22,'+(0.05+Math.random()*0.08)+')';setTimeout(function(){t.style.opacity='0';t.style.height='0';},40+Math.random()*60);}function triggerGlitch(){glitching=true;glitchEnd=Date.now()+200+Math.random()*600;canvas.style.opacity='1';var sx=3+Math.random()*5,sy=(Math.random()-0.5)*4;maskR.style.opacity='0.7';maskG.style.opacity='0.7';maskB.style.opacity='0.7';maskR.style.transform='translate('+(-sx)+'px,'+(-sy)+'px)';maskG.style.transform='translate(0,0)';maskB.style.transform='translate('+sx+'px,'+sy+'px)';var d=0;tears.forEach(function(t){setTimeout(function(){fireTear(t);},d);d+=30+Math.random()*40;});}function hideGlitch(){glitching=false;canvas.style.opacity='0';maskR.style.opacity='0';maskG.style.opacity='0';maskB.style.opacity='0';}var lastN=0;function loop(ts){if(glitching){if(ts-lastN>66){drawNoise();lastN=ts;}if(Math.random()>0.5){var jx=2+Math.random()*6,jy=(Math.random()-0.5)*5;maskR.style.transform='translate('+(-jx)+'px,'+(-jy)+'px)';maskB.style.transform='translate('+jx+'px,'+jy+'px)';}if(Math.random()>0.65)fireTear(tears[Math.floor(Math.random()*tears.length)]);if(Date.now()>glitchEnd)hideGlitch();}else{if(Math.random()>0.997)triggerGlitch();}requestAnimationFrame(loop);}setTimeout(triggerGlitch,2000);requestAnimationFrame(loop);})();
+(function(){var canvas=document.getElementById('markNoise'),matte=document.getElementById('markMatte'),maskR=document.getElementById('maskR'),maskG=document.getElementById('maskG'),maskB=document.getElementById('maskB'),tears=[document.getElementById('tear1'),document.getElementById('tear2'),document.getElementById('tear3'),document.getElementById('tear4')];function sizeCanvas(){canvas.width=matte.offsetWidth;canvas.height=matte.offsetHeight;}sizeCanvas();window.addEventListener('resize',sizeCanvas);var ctx=canvas.getContext('2d'),glitching=false,glitchEnd=0;function drawNoise(){var w=canvas.width,h=canvas.height,imgData=ctx.createImageData(w,h),d=imgData.data;for(var i=0;i<d.length;i+=4){var v=Math.random()*255;d[i]=v;d[i+1]=v;d[i+2]=v;d[i+3]=50;}ctx.putImageData(imgData,0,0);}function fireTear(t){var y=Math.random()*100,h=2+Math.random()*8,o=(Math.random()-0.5)*12;t.style.top=y+'%';t.style.height=h+'px';t.style.opacity='1';t.style.transform='translateX('+o+'px)';t.style.background='rgba(129,244,22,'+(0.05+Math.random()*0.08)+')';setTimeout(function(){t.style.opacity='0';t.style.height='0';},40+Math.random()*60);}function triggerGlitch(){glitching=true;glitchEnd=Date.now()+200+Math.random()*600;canvas.style.opacity='1';var sx=3+Math.random()*5,sy=(Math.random()-0.5)*4;maskR.style.opacity='0.7';maskG.style.opacity='0.7';maskB.style.opacity='0.7';maskR.style.transform='translate('+(-sx)+'px,'+(-sy)+'px)';maskG.style.transform='translate(0,0)';maskB.style.transform='translate('+sx+'px,'+sy+'px)';var d=0;tears.forEach(function(t){setTimeout(function(){fireTear(t);},d);d+=30+Math.random()*40;});}function hideGlitch(){glitching=false;canvas.style.opacity='0';maskR.style.opacity='0';maskG.style.opacity='0';maskB.style.opacity='0';}var lastN=0;function loop(ts){if(glitching){if(ts-lastN>66){drawNoise();lastN=ts;}if(Math.random()>0.5){var jx=2+Math.random()*6,jy=(Math.random()-0.5)*5;maskR.style.transform='translate('+(-jx)+'px,'+(-jy)+'px)';maskB.style.transform='translate('+jx+'px,'+jy+'px)';}if(Math.random()>0.65)fireTear(tears[Math.floor(Math.random()*tears.length)]);if(Date.now()>glitchEnd)hideGlitch();}else{if(Math.random()>0.997)triggerGlitch();}requestAnimationFrame(loop);}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){setTimeout(triggerGlitch,2000);requestAnimationFrame(loop);}})();
 // GABE TICKER
-(function(){var items=[{t:'CURPH \u25b242.0',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'},{t:'FAM \u25b2100.0',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'},{t:'GABE \u25b2999.9',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'},{t:'SLEEP \u25bc2.1',c:'ticker-down'},{t:'\u2502',c:'ticker-sep'},{t:'HUSTLE \u25b288.5',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'},{t:'CHILL \u25bc0.3',c:'ticker-down'},{t:'\u2502',c:'ticker-sep'},{t:'DEALS \u25b277.7',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'},{t:'HAIR \u25b210/10',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'}];var track=document.getElementById('tickerTrack');for(var c=0;c<4;c++){items.forEach(function(item){var span=document.createElement('span');span.className='ticker-item '+item.c;span.textContent=item.t;track.appendChild(span);});}var pos=0;function scroll(){pos-=0.3;if(Math.abs(pos)>=track.scrollWidth/2)pos=0;track.style.transform='translateX('+pos+'px)';requestAnimationFrame(scroll);}requestAnimationFrame(scroll);})();
+(function(){var items=[{t:'CURPH \u25b242.0',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'},{t:'FAM \u25b2100.0',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'},{t:'GABE \u25b2999.9',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'},{t:'SLEEP \u25bc2.1',c:'ticker-down'},{t:'\u2502',c:'ticker-sep'},{t:'HUSTLE \u25b288.5',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'},{t:'CHILL \u25bc0.3',c:'ticker-down'},{t:'\u2502',c:'ticker-sep'},{t:'DEALS \u25b277.7',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'},{t:'HAIR \u25b210/10',c:'ticker-up'},{t:'\u2502',c:'ticker-sep'}];var track=document.getElementById('tickerTrack');for(var c=0;c<4;c++){items.forEach(function(item){var span=document.createElement('span');span.className='ticker-item '+item.c;span.textContent=item.t;track.appendChild(span);});}var pos=0;function scroll(){pos-=0.3;if(Math.abs(pos)>=track.scrollWidth/2)pos=0;track.style.transform='translateX('+pos+'px)';requestAnimationFrame(scroll);}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(scroll);})();
 // DAY/NIGHT MODE
 (function(){
   var hour = new Date().getHours();
   var isNight = hour >= 20 || hour < 7;
   document.body.classList.add(isNight ? 'nighttime' : 'daytime');
 })();
-// HOVER EXPAND + SECURITY TRIGGER
+// EXPAND + KEYBOARD + TOUCH + SECURITY + FINAL CARD
 (function(){
   var frames = document.querySelectorAll('.frame');
   var timers = {};
   var expandedSet = new Set();
   var secTriggered = false;
+  var hasHover = window.matchMedia('(hover: hover)').matches;
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var siModal = document.getElementById('siModal');
 
   var frameLinks = { 0: 'https://crashoverride.com', 1: 'https://albion-consulting.com' };
 
+  function collapseAll(exceptIdx) {
+    frames.forEach(function(f, fi) {
+      if (fi !== exceptIdx && f.classList.contains('expanded')) {
+        f.classList.remove('expanded');
+        f.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  function setExpanded(frame, idx, expanded) {
+    if (expanded) {
+      collapseAll(idx);
+      frame.classList.add('expanded');
+      frame.setAttribute('aria-expanded', 'true');
+      expandedSet.add(idx);
+      if (!secTriggered && expandedSet.size >= 6) triggerSecurity();
+    } else {
+      frame.classList.remove('expanded');
+      frame.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function activate(frame, idx) {
+    var isExpanded = frame.classList.contains('expanded');
+    if (isExpanded && frameLinks[idx]) {
+      window.open(frameLinks[idx], '_blank', 'noopener,noreferrer');
+    } else {
+      setExpanded(frame, idx, !isExpanded);
+    }
+  }
+
   frames.forEach(function(frame, i) {
     frame.setAttribute('data-pos', i);
+    frame.setAttribute('aria-expanded', 'false');
+
     frame.addEventListener('mouseenter', function() {
-      timers[i] = setTimeout(function() {
-        frames.forEach(function(f) { f.classList.remove('expanded'); });
-        frame.classList.add('expanded');
-        expandedSet.add(i);
-        if (!secTriggered && expandedSet.size >= 6) {
-          triggerSecurity();
-        }
-      }, 1000);
+      if (!hasHover) return;
+      timers[i] = setTimeout(function() { setExpanded(frame, i, true); }, 1000);
     });
     frame.addEventListener('mouseleave', function() {
+      if (!hasHover) return;
       clearTimeout(timers[i]);
-      frame.classList.remove('expanded');
+      setExpanded(frame, i, false);
     });
-    if (frameLinks[i]) {
-      frame.addEventListener('click', function() {
-        if (frame.classList.contains('expanded')) {
-          window.open(frameLinks[i], '_blank');
-        }
-      });
+
+    frame.addEventListener('click', function(e) {
+      // Jack play & Marg bell handle their own clicks via stopPropagation
+      if (e.target.closest('.disc-label') && (frame.classList.contains('frame-jack') || frame.classList.contains('frame-marg'))) return;
+      activate(frame, i);
+    });
+
+    frame.addEventListener('keydown', function(e) {
+      if (siModal.classList.contains('active')) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate(frame, i);
+      }
+    });
+  });
+
+  // Click outside any frame collapses
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.frame') && !e.target.closest('.si-modal')) {
+      collapseAll(-1);
     }
+  });
+
+  // Escape collapses (when no modal is active)
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && !siModal.classList.contains('active')) {
+      collapseAll(-1);
+    }
+  });
+
+  // R key reshuffles the wall \u2014 only after security trigger
+  document.addEventListener('keydown', function(e) {
+    if (!secTriggered) return;
+    if (siModal.classList.contains('active')) return;
+    if (e.key !== 'r' && e.key !== 'R') return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    var order = [0,1,2,3,4,5];
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    frames.forEach(function(f, idx) { f.style.order = order[idx]; });
   });
 
   var overlay = document.getElementById('secOverlay');
   var tsEl = document.getElementById('secTimestamp');
   var camEl = document.getElementById('secCamId');
+  var finalCard = document.getElementById('finalCard');
+  var finalText = document.getElementById('finalText');
+
+  function typewriter(el, text, speed) {
+    var i = 0;
+    el.textContent = '';
+    (function tick() {
+      if (i < text.length) {
+        el.textContent += text.charAt(i);
+        i++;
+        setTimeout(tick, speed);
+      }
+    })();
+  }
+
+  function showFinalCard() {
+    finalCard.classList.add('show');
+    if (prefersReducedMotion) {
+      finalText.textContent = 'All Curpheys accounted for';
+    } else {
+      setTimeout(function() { typewriter(finalText, 'All Curpheys accounted for', 55); }, 900);
+    }
+  }
 
   function triggerSecurity() {
     secTriggered = true;
@@ -608,6 +750,7 @@
     overlay.classList.add('active');
     updateTimestamp();
     setInterval(updateTimestamp, 1000);
+    setTimeout(showFinalCard, prefersReducedMotion ? 400 : 1800);
   }
 
   function updateTimestamp() {
@@ -629,11 +772,20 @@
   var angryDiv = document.getElementById('margAngry');
   var margShowing = false;
 
-  // Show RING when expanded
+  // Show RING when expanded; make button focusable
   var obs = new MutationObserver(function() {
     var expanded = margFrame.classList.contains('expanded');
     margLabel.textContent = expanded ? '🔔 RING' : 'Marg';
     margLabel.style.fontSize = expanded ? '5px' : '4px';
+    if (expanded) {
+      margBtn.setAttribute('tabindex', '0');
+      margBtn.setAttribute('role', 'button');
+      margBtn.setAttribute('aria-label', 'Ring the doorbell');
+    } else {
+      margBtn.removeAttribute('tabindex');
+      margBtn.removeAttribute('role');
+      margBtn.removeAttribute('aria-label');
+    }
     if (!expanded && margShowing) {
       angryDiv.classList.remove('active');
       margShowing = false;
@@ -641,11 +793,9 @@
   });
   obs.observe(margFrame, { attributes: true, attributeFilter: ['class'] });
 
-  margBtn.addEventListener('click', function(e) {
+  function ringBell() {
     if (!margFrame.classList.contains('expanded') || margShowing) return;
-    e.stopPropagation();
     margBtn.style.pointerEvents = 'none';
-    // Brief pause for tension
     setTimeout(function() {
       margShowing = true;
       margFrame.classList.add('shaking');
@@ -655,6 +805,20 @@
         margBtn.style.pointerEvents = '';
       }, 400);
     }, 350);
+  }
+
+  margBtn.addEventListener('click', function(e) {
+    if (!margFrame.classList.contains('expanded') || margShowing) return;
+    e.stopPropagation();
+    ringBell();
+  });
+
+  margBtn.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (!margFrame.classList.contains('expanded') || margShowing) return;
+    e.preventDefault();
+    e.stopPropagation();
+    ringBell();
   });
 })();
 
@@ -669,12 +833,18 @@
   var gameRunning = false;
   var animId = null;
 
-  // Show PLAY when expanded
+  // Show PLAY when expanded; make button focusable
   var obs = new MutationObserver(function() {
     if (jackFrame.classList.contains('expanded')) {
       jackLabel.textContent = '▶ PLAY';
+      jackBtn.setAttribute('tabindex', '0');
+      jackBtn.setAttribute('role', 'button');
+      jackBtn.setAttribute('aria-label', 'Play Space Invaders');
     } else {
       jackLabel.textContent = 'Jack';
+      jackBtn.removeAttribute('tabindex');
+      jackBtn.removeAttribute('role');
+      jackBtn.removeAttribute('aria-label');
     }
   });
   obs.observe(jackFrame, { attributes: true, attributeFilter: ['class'] });
@@ -686,11 +856,20 @@
     openGame();
   });
 
+  jackBtn.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (!jackFrame.classList.contains('expanded')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openGame();
+  });
+
   document.getElementById('siClose').addEventListener('click', closeGame);
 
   function openGame() {
     modal.classList.add('active');
     startGame();
+    document.getElementById('siClose').focus();
   }
 
   function closeGame() {
@@ -698,6 +877,7 @@
     gameRunning = false;
     if (animId) cancelAnimationFrame(animId);
     jackFrame.classList.remove('expanded');
+    if (typeof jackFrame.focus === 'function') jackFrame.focus();
   }
 
   // ── GAME ENGINE ──
